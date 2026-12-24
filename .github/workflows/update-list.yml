@@ -1,0 +1,48 @@
+name: Update the list
+
+# Checks every task against GitHub, updates state/ and builds both READMEs.
+on:
+  push: # After an entry was merged, removed or changed.
+    branches: [main]
+    paths: ['projects/**']
+  schedule: # Every day except Shabbat. Not on the hour, because GitHub delays jobs then.
+    - cron: '17 4 * * 0-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write # To commit the result.
+  issues: write # To tell Sagi what needs a decision.
+
+concurrency:
+  group: update-list
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run --silent daily -- --write
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # A commit after every run keeps the "last checked" date true. It also keeps the schedule alive:
+      # GitHub stops scheduled jobs after 60 days without activity in the repository.
+      - name: Commit the result
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git diff --cached --quiet && exit 0
+          git commit --quiet --message 'Update the list'
+          for attempt in 1 2 3; do
+            git pull --quiet --rebase && git push --quiet && exit 0
+            sleep 5
+          done
+          exit 1

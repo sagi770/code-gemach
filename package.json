@@ -1,0 +1,42 @@
+{
+  "name": "code-gemach",
+  "version": "0.1.0",
+  "description": "A list of open-source tasks for people with spare AI capacity, Torah and Jewish projects first.",
+  "homepage": "https://github.com/sagi770/code-gemach#readme",
+  "bugs": {
+    "url": "https://github.com/sagi770/code-gemach/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sagi770/code-gemach.git"
+  },
+  "author": "Sagi Tawil",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "tsx src/cli/check.ts",
+    "build": "tsx src/cli/build.ts",
+    "daily": "tsx src/cli/daily.ts",
+    "examine": "tsx src/cli/examine.ts",
+    "rehearse": "tsx tests/rehearsal/start.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run build -- --check"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

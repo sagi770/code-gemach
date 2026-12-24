@@ -1,0 +1,48 @@
+name: Check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  issues: read # The "Add my project" form is an issue in this repository.
+
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The scripts come from main. The files of an entry PR are only read as data, from a second folder.
+      # There are no secrets here, and there must never be any: strangers' PRs start this workflow.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: pr
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: main/package-lock.json
+      - run: npm ci --ignore-scripts
+        working-directory: main
+      - name: Check the entries
+        id: entries
+        run: npm run --silent check -- --pr-dir ../pr
+        working-directory: main
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # A PR that changes the code or the READMEs runs its own tests, as in any project.
+      - name: Check the code and the READMEs
+        if: steps.entries.outputs.entry == 'false'
+        run: npm ci --ignore-scripts && npm run verify
+        working-directory: pr

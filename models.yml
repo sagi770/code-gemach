@@ -1,0 +1,10 @@
+# The strong model families. This is the only place to update them.
+# The skill and both READMEs read this file. Look at it every three months.
+checked: 2026-12-24
+strong: # A newer version of a listed family counts without an edit.
+  - name: Claude Opus
+    from: "5"
+  - name: Claude Fable
+    from: "5"
+  - name: GPT Astra
+    from: "6"

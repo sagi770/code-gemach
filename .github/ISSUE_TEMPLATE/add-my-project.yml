@@ -1,0 +1,76 @@
+name: Add my project · הוספת הפרויקט שלי
+description: You maintain an open-source project and want to get help through the list. · לקבל עזרה לפרויקט קוד פתוח דרך הרשימה.
+title: "Add my project: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Send this form from the GitHub account that owns the repository. If the project belongs to an organization, a maintainer also has to say yes in the project itself, for example in a comment, because only there can everyone see who maintains it.
+
+        תודה! את הטופס שולחים מחשבון ה-GitHub שהמאגר שייך לו. אם הפרויקט שייך לארגון, צריך גם אישור של אחד המתחזקים בפרויקט עצמו, למשל בתגובה, כי רק שם כולם רואים מי מתחזק אותו.
+  - type: input
+    id: project
+    attributes:
+      label: Link to the project · קישור לפרויקט
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Your OK · האישור שלך
+      options:
+        - label: I maintain this project and agree to PRs written with AI tools, under the conditions below · הפרויקט הזה בתחזוקתי, ואפשר לשלוח אליו PR שנכתב עם כלי AI, לפי התנאים שבהמשך
+          required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who may send PRs? · מי יכול לשלוח PR?
+      description: Not everyone who uses the list is a programmer. · לא כל מי שמשתמש ברשימה יודע לתכנת.
+      options:
+        - Anyone who checked the result and can say what changed · כל מי שבדק את התוצאה ויודע להגיד מה השתנה
+        - Only people who read and understand the code · רק מי שקורא ומבין את הקוד
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: only-label
+    attributes:
+      label: Only issues with one label? · רק issues עם תווית מסוימת?
+      description: Write the name of the label. Leave this empty if any open issue is fine. · כותבים את שם התווית. אם כל issue פתוח מתאים, משאירים ריק.
+      placeholder: help wanted
+  - type: dropdown
+    id: claim
+    attributes:
+      label: How does someone take a task? · איך תופסים משימה?
+      options:
+        - With a comment on the issue, for 5 days · בתגובה ב-issue, ל-5 ימים
+        - They ask, and wait until I assign them · מבקשים, ומחכים שאשייך את המשימה
+        - With a command that our bot understands (please write it at the end) · בפקודה שהבוט שלנו מבין (כדאי לכתוב אותה בסוף)
+      default: 0
+    validations:
+      required: true
+  - type: dropdown
+    id: at-once
+    attributes:
+      label: How many tasks at once, counting those that wait for your review? · כמה משימות בו-זמנית, כולל אלה שמחכות לסקירה שלך?
+      options: ["1", "2", "3", "4", "5"]
+      default: 1
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: Does the project have the MIT license? · האם הרישיון של הפרויקט הוא MIT?
+      description: The list has only MIT projects. · ברשימה יש רק פרויקטים עם רישיון MIT.
+      options:
+        - It does · כן
+        - Not yet, but I'm ready to move to it · עדיין לא, אבל אפשר לעבור אליו
+        - It doesn't · לא
+    validations:
+      required: true
+  - type: textarea
+    id: conditions
+    attributes:
+      label: Other conditions · תנאים נוספים
+      description: For example what every PR needs, how to mention AI, or which issues to start with. · לדוגמה מה צריך להיות בכל PR, איך להזכיר AI, או מאילו issues להתחיל.

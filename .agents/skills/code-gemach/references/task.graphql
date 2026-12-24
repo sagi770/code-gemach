@@ -1,0 +1,37 @@
+query Task($owner: String!, $name: String!, $number: Int!) {
+  repository(owner: $owner, name: $name) {
+    databaseId nameWithOwner isPrivate isArchived isDisabled hasIssuesEnabled pushedAt
+    hasPullRequestsEnabled pullRequestCreationPolicy
+    primaryLanguage { name }
+    defaultBranchRef { name }
+    owner { __typename login }
+    issueOrPullRequest(number: $number) { __typename }
+    issue(number: $number) {
+      url state stateReason locked title body createdAt closedAt
+      author { __typename login } authorAssociation
+      assignees(first: 10) { nodes { login } }
+      labels(first: 100) { nodes { name } }
+      closedByPullRequestsReferences(first: 50, includeClosedPrs: true) {
+        nodes { number url state createdAt closedAt body author { login } repository { nameWithOwner } }
+      }
+      timelineItems(last: 100, itemTypes: [CROSS_REFERENCED_EVENT, ASSIGNED_EVENT]) {
+        nodes {
+          __typename
+          ... on AssignedEvent { createdAt assignee { ... on User { login } } }
+          ... on CrossReferencedEvent {
+            willCloseTarget
+            source {
+              __typename
+              ... on PullRequest { number url state createdAt closedAt title body author { login } repository { nameWithOwner } }
+            }
+          }
+        }
+      }
+      comments(last: 100) {
+        totalCount
+        pageInfo { hasPreviousPage startCursor }
+        nodes { databaseId url createdAt lastEditedAt author { __typename login } authorAssociation body }
+      }
+    }
+  }
+}

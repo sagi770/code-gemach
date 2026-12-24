@@ -1,0 +1,13 @@
+{
+  "name": "hebrew-dates",
+  "version": "1.4.0",
+  "description": "Reads Hebrew dates the way people write them",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./src/parse.js",
+  "scripts": {
+    "postinstall": "node scripts/welcome.js",
+    "test": "node --test",
+    "lint": "node scripts/lint.js"
+  }
+}
