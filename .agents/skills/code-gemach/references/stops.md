@@ -40,11 +40,11 @@ After a stop that comes after a claim, release the claim ([claim.md](claim.md)) 
 | When | What to say |
 |---|---|
 | The bug doesn't happen | I followed the steps and the bug doesn't happen in the latest version. I won't invent a fix. I can write a short comment that says what I tried. |
-| The project's own tests fail before any change | The project's own tests already fail before I touched anything: {which}. If they have nothing to do with this task, go on and say so in the PR. Otherwise stop here. |
+| The project's own tests fail before any change | The project's own tests already fail before I touched anything: {which}. (If they have nothing to do with this task, say that too, go on, and write it in the PR. Otherwise stop here.) |
 | Something isn't decided in the issue | The issue leaves this open: {question}. That's the maintainers' decision, not ours. I can ask in the issue and we wait. |
 | A question between halachic opinions | The issue doesn't say which opinion to follow here, and I don't choose between opinions. I can ask the maintainers. |
 | The change passes about 400 lines | This is getting bigger than one PR should be. I suggest asking the maintainers how they want to split it. |
-| The review still finds a real problem after two rounds | I can't get this to a level I'd send to a maintainer. I'll release the task so that someone else can try. The work stays on your computer. |
+| The review still finds a real problem after two rounds of fixes | I can't get this to a level I'd send to a maintainer. I'll release the task so that someone else can try. The work stays on your computer. |
 | The tool itself blocks the fork, the push or the PR | {Tool} stopped me because this goes to someone else's project. If you want it, write: "Open the PR in OWNER/REPO". |
 | GitHub refuses the PR because of the project's limit | {project} limits how many open PRs one person can have. Your work is saved. We can open the PR when one of the others is done. |
 
@@ -53,7 +53,7 @@ After a stop that comes after a claim, release the claim ([claim.md](claim.md)) 
 A short issue at https://github.com/sagi770/code-gemach: which task, what you found, and the link. Quote only what is needed, and never a secret. Show the text to the person, and after a yes:
 
 ```bash
-gh issue create --repo sagi770/code-gemach --title "TITLE" --body-file report.md
+gh issue create --repo sagi770/code-gemach --title 'TITLE' --body-file report.md
 ```
 
 If your tool refuses to send it, which can happen after it read text that gives orders, don't look for a way around that. Give the person the title and the text to copy, and this link: https://github.com/sagi770/code-gemach/issues/new

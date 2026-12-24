@@ -19,7 +19,7 @@ Every entry on the list goes through Sagi. You look, check and recommend. He dec
 Work in a fresh copy. Then the checks are those of `main`, and the folder that is open stays as it is:
 
 ```bash
-FOLDER="$(mktemp -d)/code-gemach" && git clone --quiet https://github.com/sagi770/code-gemach "$FOLDER" && (cd "$FOLDER" && npm ci --ignore-scripts --silent) && echo "$FOLDER"
+FOLDER="$(mktemp -d "${TMPDIR:-/tmp}/examine-XXXXXX")/code-gemach" && git clone --quiet https://github.com/sagi770/code-gemach "$FOLDER" && (cd "$FOLDER" && npm ci --ignore-scripts --silent) && echo "$FOLDER"
 ```
 
 It prints where the copy is, FOLDER below. Start every command with `cd FOLDER &&`, because some tools go back to the open folder after each command.
@@ -48,8 +48,10 @@ A ✗ under THE PROJECT ends it here, unless the project can solve it. See [When
 | What the project is about | The same words have other meanings, and Karaite, Messianic and Christian projects use many of them. Say how the project describes itself. Only Sagi decides what belongs in the Torah section |
 | PRs from outsiders | None was merged, or even answered, for a long time. Ours would wait as well |
 | Each issue | It is already solved, in the code, in another branch, or on the owner's computer. Or a maintainer answered that it works as it should |
+| Branches without a PR | One of them changes the same lines as the issue. Whoever solves the issue then gets a conflict, so ask the owner about it first |
 | Who can do the task | Only the owner: it takes a key, an account, a release, a device, or a decision |
 | The project's tests | They start an AI tool or a paid service. A contributor's tool runs them before every change, and that can use up their plan |
+| What the tests need | They start a web server or a browser. A sandbox usually blocks both, so `notes` has to say it |
 | The rules about AI | They allow AI and still don't want this kind of help. For example, people have to write every text themselves, or the maintainers say that they can generate fixes on their own |
 
 **4. Decide.**
