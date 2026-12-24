@@ -1,0 +1,19 @@
+repo: sagi770/tifzoret
+section: other
+what:
+  en: >-
+    Turns a list of words into a word-search puzzle in Hebrew that can be printed,
+    with a solution page. It runs in the browser and is made for teachers and parents.
+  he: >-
+    הופך רשימת מילים לתפזורת בעברית שאפשר להדפיס, עם דף פתרון. פועל בדפדפן,
+    ומיועד למורים ולהורים.
+consent:
+  url: https://github.com/sagi770/tifzoret/issues/1
+  quote: >-
+    PRs written with AI are fine if the person who sends them checked the result
+    and can say what changed.
+notes: >-
+  index.html and help.html stay without dependencies and without a build step.
+  New logic goes into part A of the script. It doesn't touch the page, so Node can
+  try it alone. The tests in tests/ start a local web server and a browser, and a
+  sandbox usually blocks both.

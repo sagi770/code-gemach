@@ -1,0 +1,17 @@
+issue: https://github.com/sagi770/tifzoret/issues/3
+kind: bug
+title:
+  en: The printed worksheet shows the answers if the solution was open on the screen
+  he: דף העבודה מודפס עם התשובות אם הפתרון היה פתוח על המסך
+summary:
+  en: >-
+    If you look at the solution and then print, the page for the pupils comes out
+    with all the answers marked. That page should always come out clean, and the
+    solution only on a page of its own, when it was asked for.
+  he: >-
+    אם מסתכלים על הפתרון ואז מדפיסים, הדף לתלמידים יוצא עם כל התשובות מסומנות.
+    הדף הזה צריך לצאת תמיד נקי, והפתרון רק בדף נפרד, כשמבקשים אותו.
+expected_quote: >-
+  The page for the pupils is always printed clean, whatever was clicked before
+size: small
+touches: none
