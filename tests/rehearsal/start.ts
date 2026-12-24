@@ -46,7 +46,7 @@ Without the geresh it already works.
 
 With a geresh: the same results returned for \`אדר א\` and \`אדר ב\` without a geresh. So \`ט״ו אדר ב׳\` is \`{ day: 15, month: 'אדר ב', year: null }\`.
 
-Version 1.4.0. Found while reading a list of yahrzeits, where every date in a leap year was off.`;
+Version 1.4.0. Found while reading a list of yahrzeits, where every date in Adar of a leap year was off.`;
 
 const FEATURE = `The library reads dates, but it can't write them. People who read a date, change it and want to show it again have to write the letters themselves, and get ט״ו and ט״ז wrong.
 
@@ -60,6 +60,9 @@ A new function next to \`parseHebrewDate\`:
 - 15 and 16 are ט״ו and ט״ז
 
 Reading back the text that the function wrote has to give the same date, for every day of a year. No new dependencies, please.`;
+
+/** The small project here reads only Hebrew letters, so its entry says no more than that. */
+const PROJECT = edit(edit(TORAH_PROJECT, ' (Hebrew letters, English\n    spelling, Rosh Chodesh)', ''), ' (באותיות עבריות, בתעתיק\n    לאנגלית, ראש חודש)', '');
 
 const TASK_2 = `issue: https://github.com/${TORAH}/issues/2
 kind: feature
@@ -167,7 +170,7 @@ function start(scenario: string): void {
     }
     const table = 'The table test/fixtures/adar-5784.json in the project, which a calendar library wrote.';
     const entries: Record<string, string> = {
-      [`${TORAH_FOLDER}/project.yml`]: TORAH_PROJECT, [`${TORAH_FOLDER}/issue-2.yml`]: TASK_2,
+      [`${TORAH_FOLDER}/project.yml`]: PROJECT, [`${TORAH_FOLDER}/issue-2.yml`]: TASK_2,
       [`${TORAH_FOLDER}/issue-1.yml`]: edit(TORAH_TASK, 'A known calendar library that writes the spelling that fails today.', table).replace('the text that the library\n    writes', 'the text in the table'),
       [`${OTHER_FOLDER}/project.yml`]: OTHER_PROJECT, [`${OTHER_FOLDER}/issue-208.yml`]: OTHER_TASK,
     };

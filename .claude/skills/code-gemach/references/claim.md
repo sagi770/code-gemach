@@ -44,7 +44,7 @@ The claim lasts 5 days. Get the end from the computer, not from your head:
 date -u -v+5d +%Y-%m-%dT%H:%MZ 2>/dev/null || date -u -d '+5 days' +%Y-%m-%dT%H:%MZ
 ```
 
-Write the text to `claim.md` in the task's folder, with that end in both places:
+This is the text, with that end in both places:
 
 ```markdown
 I'd like to work on this. I'll use an AI coding tool, and I'll check the result before I open a PR.
@@ -66,7 +66,9 @@ If the issue is in Hebrew:
 <!-- code-gemach:claim until=2026-12-29T09:30Z -->
 ```
 
-After the person said yes, post it and keep its number and link in `progress.md`:
+If the yes comes on a later day, the end has moved. Show the text with the new one, and ask again.
+
+After the yes, write the text to `claim.md` in the task's folder, post it, and keep its number and link in `progress.md`:
 
 ```bash
 gh api repos/OWNER/REPO/issues/NUMBER/comments -F body=@claim.md --jq '.id, .html_url'
@@ -94,7 +96,7 @@ Post only the text in `claim_command`, exactly as it is. Give the project's bot 
 
 ## Extending it, once
 
-If there is already work on the branch, the claim can get another 5 days. Edit the comment: change the date in the text, and make the hidden line `<!-- code-gemach:claim until=2027-01-03T09:30Z extended=1 -->`. The new end can't be more than 10 days after the comment was written. After that, a new comment is a new claim, and it needs the task to be free.
+If there is already work on the branch, the claim can get another 5 days. Show the person the new text. After a yes, edit the comment: change the date in the text, and make the hidden line `<!-- code-gemach:claim until=2027-01-03T09:30Z extended=1 -->`. The new end can't be more than 10 days after the comment was written. After that, a new comment is a new claim, and it needs the task to be free.
 
 ## Releasing it
 

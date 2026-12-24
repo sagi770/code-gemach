@@ -4,6 +4,8 @@
 
 **1. Look again.** Run `task.graphql` once more. Is the task still free, apart from this person? What did maintainers write since the claim? Is the model that runs now still the one you checked, and which one should the PR name?
 
+Then `git fetch upstream BASE` in `repo/`. If the project has moved on, bring the branch up to date with `git rebase upstream/BASE`, and run the tests again.
+
 **2. See what becomes public.** In `repo/`:
 
 ```bash
@@ -16,20 +18,22 @@ git diff upstream/BASE...HEAD | grep -nEi 'token|secret|passw|api[_-]?key|privat
 - No secrets, personal paths, or files that have nothing to do with the task.
 - No AI names in the commits, unless `ai.disclosure` is `pr-and-commits`. Then every commit ends with the line in `ai.commit_trailer`. Many tools add such lines by themselves, to commits and to PR texts. Take out what the project didn't ask for.
 
-**3. Write the text** in `pr.md` in the task's folder, in the language of the issue. Fill in the project's template if it has one. Otherwise use this:
+**3. Write the title and the text,** in the language of the issue. The title says in a few words what is different now, in the style of the project's own titles. The text goes into `pr.md` in the task's folder. Fill in the project's template if it has one. Otherwise use this:
 
 ```markdown
 {What was wrong and what is different now, in the contributor's words.}
 
+{What else the change does, if their words don't mention it.}
+
 Fixes #NUMBER
 
 **How it was checked**
-- {command}: passed
+- {command}: passed{, and how it ran, if that wasn't the usual way}
 - New test {name}: failed before this change, passes now
 - By me: {what the person did, for example "tried the six dates from the issue"}
 - Not checked: {what, or "nothing I know of"}
 
-Written with {tool} ({model}). {Translated from Hebrew.} Found through [code-gemach](https://github.com/sagi770/code-gemach).
+Written with {tool} ({model}). {The contributor's words were translated from Hebrew.} Found through [code-gemach](https://github.com/sagi770/code-gemach).
 ```
 
 - The first paragraph is the person's own answer from step 13, translated if needed. If `ai.pr_text_by` is `contributor`, all the text is theirs, and you only translate and correct language.
@@ -38,7 +42,7 @@ Written with {tool} ({model}). {Translated from Hebrew.} Found through [code-gem
 - A box that says something about the person ("I understand this code", "I tested it") is theirs to answer, truthfully. Ask them about each one. If the project requires a yes and the honest answer is no, there is no PR.
 - If the project wants a signed agreement (CLA) or a sign-off line in the commits, explain what it means. The person signs it, not you.
 
-**4. Show it, all in one message:** the title, the whole text with a translation, the commit messages, the name and address in them, and where it goes: from LOGIN/FORK to OWNER/REPO, into BASE. Wait for a yes.
+**4. Show it, all in one message:** the title, the whole text with a translation, the commit messages, the name and address in them, and where it goes: from LOGIN/FORK to OWNER/REPO, into BASE. Wait for a yes. If it comes on a later day, do point 1 again before you send anything.
 
 **5. Send it,** after the look into `.git` that [safety.md](safety.md) asks for.
 

@@ -89,7 +89,7 @@ The rest is only for projects with rules of their own:
 | `ai.commit_trailer` | With `pr-and-commits`: the line that the project wants, such as `"Assisted-by: {tool} ({model})"`. |
 | `ai.pr_text_by` | `contributor`, when the project wants PR texts in the person's own words. Otherwise `either`. |
 | `license_note.en`, `license_note.he` | What the license doesn't cover, such as the texts of books. |
-| `notes` | Rules of the project that are easy to miss, for the contributor's tool. Up to 300 characters. |
+| `notes` | What a contributor's tool could easily miss: rules of the project, or tests that start a web server or a browser, because a sandbox usually blocks both. Up to 300 characters. |
 
 ### `projects/OWNER/REPO/issue-NUMBER.yml`, one for each task
 

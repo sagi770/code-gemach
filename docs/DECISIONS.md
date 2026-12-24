@@ -72,6 +72,11 @@ New decisions go at the end of the part they belong to, with their source.
 - **It always continues by the fresh copy of itself** that comes with the list, because an installed copy can be old.
 - **It finds out whether there is a sandbox by trying** to write one small file outside the folder. No tool tells its model for certain, and an answer from a person who doesn't know the word is worth less.
 - **The project's commands start without the person's environment** (`env -i`) and, where that works, without install scripts.
+- **It asks before the project's tests run outside the sandbox,** and entries mention such tests in `notes`. Tried on 24 December 2026 in Claude Code 2.1.356 on macOS: inside the sandbox a web server can't start, nothing can connect to one that runs outside, and neither Chrome nor the browser that Playwright brings opens. The skill doesn't loosen the settings of the sandbox for that, because they would stay loose for everything else.
+- **It doesn't believe `gh` inside a sandbox.** There `gh auth status` says "The token in keyring is invalid" to people who are signed in, because it can't reach GitHub. Tried on 24 December 2026 in Claude Code. The skill asks people to turn the sandbox on, so many would have been sent to sign in again for nothing.
+- **`mktemp -d` always gets a template** (`"${TMPDIR:-/tmp}/name-XXXXXX"`). Without one, macOS uses a folder that the sandbox of Claude Code doesn't let anyone write to. Tried on 24 December 2026.
+- **The folder for the task, with `progress.md`, is made before the claim is posted.** It used to be made one step later. Both agents that tried the first tasks on the list noticed it. A session that ended in between would have left a claim that the next one doesn't know about.
+- **If the yes to the claim comes on a later day, the skill shows the text again,** because the date in it has moved, and the README promises that people see the exact text first.
 - **GitHub's private address is set from the start,** not offered at the end, when the commits already have the real one.
 - **The yes to the claim also covers changing it to "free again",** so that a task doesn't stay locked because the person has gone.
 - **The person says in their own words what changed,** and that opens the PR. This is the only step that no tool can do for them, and maintainers were promised it.
