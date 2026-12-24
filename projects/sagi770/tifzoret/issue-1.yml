@@ -6,12 +6,13 @@ title:
 summary:
   en: >-
     The site gives people a ready-made prompt for an AI tool, and they paste the
-    answer back. The answer usually ends with a reminder, and words from that line
-    get into the puzzle. Only the words of the list should get in.
+    answer back. The answer usually ends with a line such as "paste this on the site",
+    and words from that line get into the puzzle. Only the words of the list should
+    get in.
   he: >-
-    האתר נותן פרומפט מוכן לכלי AI, ואת התשובה מדביקים בחזרה באתר. בדרך כלל
-    התשובה מסתיימת בתזכורת, ומילים מהתזכורת נכנסות לתפזורת. רק מילים מהרשימה
-    צריכות להיכנס.
+    האתר נותן פרומפט מוכן לכלי AI, ואת התשובה מדביקים בחזרה באתר. בסוף התשובה יש
+    בדרך כלל שורה כמו "הדביקו את התשובה באתר", ומילים מהשורה הזאת נכנסות לתפזורת.
+    רק מילים מהרשימה צריכות להיכנס.
 expected_quote: >-
   the size is 15, and the word bank holds exactly the five words of the list
 size: small

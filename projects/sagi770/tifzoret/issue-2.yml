@@ -6,12 +6,13 @@ title:
 summary:
   en: >-
     The empty cells of a puzzle are filled with random letters, and sometimes these
-    spell a word from the list again. A child who finds the second copy sees another
-    place on the solution page. The random letters should never create a second copy.
+    spell a word from the list again. A child who finds the second copy sees that the
+    solution page marks another place. The random letters should never create a second
+    copy.
   he: >-
     התאים הריקים בתפזורת מתמלאים באותיות אקראיות, ולפעמים הן יוצרות שוב מילה
-    מהרשימה. ילדים שמוצאים את העותק השני רואים בדף הפתרון מקום אחר. האותיות
-    האקראיות לא צריכות ליצור עותק שני של שום מילה.
+    מהרשימה. ילדים שמוצאים את העותק השני רואים בדף הפתרון שהמילה מסומנת במקום אחר.
+    האותיות האקראיות לא צריכות ליצור עותק שני של שום מילה.
 expected_quote: >-
   The random letters never complete a second copy of a word from the list,
   in any of the 8 directions.
