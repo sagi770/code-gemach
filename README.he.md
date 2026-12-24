@@ -33,7 +33,41 @@
 
 <!-- generated:other -->
 
-כרגע אין כאן משימה פנויה. אם יש לך פרויקט בקוד פתוח, [אפשר להוסיף אותו כאן](https://github.com/sagi770/code-gemach/issues/new?template=add-my-project.yml).
+### פרויקט tifzoret
+
+הופך רשימת מילים לתפזורת בעברית שאפשר להדפיס, עם דף פתרון. פועל בדפדפן, ומיועד למורים ולהורים.
+
+המאגר: [sagi770/tifzoret](https://github.com/sagi770/tifzoret) ‏· HTML ‏· [הסכמה לקוד שנכתב עם AI](https://github.com/sagi770/tifzoret/issues/1)
+
+**באג: שורת הסיום בתשובה של ה-AI נכנסת לתפזורת‏** ([issue 1](https://github.com/sagi770/tifzoret/issues/1))
+
+האתר נותן פרומפט מוכן לכלי AI, ואת התשובה מדביקים בחזרה באתר. בסוף התשובה יש בדרך כלל שורה כמו "הדביקו את התשובה באתר", ומילים מהשורה הזאת נכנסות לתפזורת. רק מילים מהרשימה צריכות להיכנס.
+
+משימה קטנה ‏· מתאימה לכולם
+
+```markdown
+לשכפל את https://github.com/sagi770/code-gemach לתיקייה זמנית, לקרוא ממנה את skills/code-gemach/SKILL.md במלואו, ולעבוד לפיו על https://github.com/sagi770/tifzoret/issues/1
+```
+
+**באג: אותיות אקראיות יוצרות לפעמים עותק שני של מילה מהרשימה‏** ([issue 2](https://github.com/sagi770/tifzoret/issues/2))
+
+התאים הריקים בתפזורת מתמלאים באותיות אקראיות, ולפעמים הן יוצרות שוב מילה מהרשימה. ילדים שמוצאים את העותק השני רואים בדף הפתרון שהמילה מסומנת במקום אחר. האותיות האקראיות לא צריכות ליצור עותק שני של שום מילה.
+
+משימה קטנה ‏· מתאימה לכולם
+
+```markdown
+לשכפל את https://github.com/sagi770/code-gemach לתיקייה זמנית, לקרוא ממנה את skills/code-gemach/SKILL.md במלואו, ולעבוד לפיו על https://github.com/sagi770/tifzoret/issues/2
+```
+
+**באג: דף העבודה מודפס עם התשובות אם הפתרון היה פתוח על המסך‏** ([issue 3](https://github.com/sagi770/tifzoret/issues/3))
+
+אם מסתכלים על הפתרון ואז מדפיסים, הדף לתלמידים יוצא עם כל התשובות מסומנות. הדף הזה צריך לצאת תמיד נקי, והפתרון רק בדף נפרד, כשמבקשים אותו.
+
+משימה קטנה ‏· מתאימה לכולם
+
+```markdown
+לשכפל את https://github.com/sagi770/code-gemach לתיקייה זמנית, לקרוא ממנה את skills/code-gemach/SKILL.md במלואו, ולעבוד לפיו על https://github.com/sagi770/tifzoret/issues/3
+```
 
 <!-- /generated:other -->
 

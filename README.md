@@ -33,7 +33,41 @@ No task is free right now. Do you maintain a Torah or Jewish project? [You can a
 
 <!-- generated:other -->
 
-No task is free right now. Do you maintain an open-source project? [You can add it here](https://github.com/sagi770/code-gemach/issues/new?template=add-my-project.yml).
+### tifzoret
+
+Turns a list of words into a word-search puzzle in Hebrew that can be printed, with a solution page. It runs in the browser and is made for teachers and parents.
+
+Project: [sagi770/tifzoret](https://github.com/sagi770/tifzoret) · HTML · [agreed to AI-written code](https://github.com/sagi770/tifzoret/issues/1)
+
+**Bug: The closing line of an AI answer ends up in the puzzle as words** ([issue 1](https://github.com/sagi770/tifzoret/issues/1))
+
+The site gives people a ready-made prompt for an AI tool, and they paste the answer back. The answer usually ends with a line such as "paste this on the site", and words from that line get into the puzzle. Only the words of the list should get in.
+
+Small task · for anyone
+
+```markdown
+Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/tifzoret/issues/1
+```
+
+**Bug: The random letters sometimes spell a word from the list a second time** ([issue 2](https://github.com/sagi770/tifzoret/issues/2))
+
+The empty cells of a puzzle are filled with random letters, and sometimes these spell a word from the list again. A child who finds the second copy sees that the solution page marks another place. The random letters should never create a second copy.
+
+Small task · for anyone
+
+```markdown
+Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/tifzoret/issues/2
+```
+
+**Bug: The printed worksheet shows the answers if the solution was open on the screen** ([issue 3](https://github.com/sagi770/tifzoret/issues/3))
+
+If you look at the solution and then print, the page for the pupils comes out with all the answers marked. That page should always come out clean, and the solution only on a page of its own, when it was asked for.
+
+Small task · for anyone
+
+```markdown
+Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/tifzoret/issues/3
+```
 
 <!-- /generated:other -->
 
