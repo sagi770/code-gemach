@@ -1,0 +1,18 @@
+issue: https://github.com/sagi770/tifzoret/issues/1
+kind: bug
+title:
+  en: The closing line of an AI answer ends up in the puzzle as words
+  he: שורת הסיום בתשובה של ה-AI נכנסת לתפזורת
+summary:
+  en: >-
+    The site gives people a ready-made prompt for an AI tool, and they paste the
+    answer back. The answer usually ends with a reminder, and words from that line
+    get into the puzzle. Only the words of the list should get in.
+  he: >-
+    האתר נותן פרומפט מוכן לכלי AI, ואת התשובה מדביקים בחזרה באתר. בדרך כלל
+    התשובה מסתיימת בתזכורת, ומילים מהתזכורת נכנסות לתפזורת. רק מילים מהרשימה
+    צריכות להיכנס.
+expected_quote: >-
+  the size is 15, and the word bank holds exactly the five words of the list
+size: small
+touches: none
