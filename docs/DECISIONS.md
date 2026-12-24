@@ -67,11 +67,11 @@ New decisions go at the end of the part they belong to, with their source.
 - **It refuses issues that aren't on the list.** Otherwise "these projects agreed" stops being true.
 - **It looks at the project's yes again,** at the place where it was given, before it posts anything. The list can be two days old, and in a rehearsal the skill without this step went on in a project that had just taken its yes back.
 - **It stops when the list has hidden the task,** also if GitHub looks fine. In a rehearsal without this rule the tool saw that the task was hidden, found no reason for it, and went on.
-- **It looks into `.git` before a push.** The project's code can leave hooks there, and `git push` would start them outside the sandbox.
+- **Once the project's code has run, the skill looks into `.git` before it uses `git` again.** That code can leave hooks and settings there, and `git` would start them outside the sandbox. If there is a hook, `git` runs with `-c core.hooksPath=/dev/null`. `--no-verify` isn't enough: with it, a commit still ran `prepare-commit-msg`, `post-commit` and two more. Tried on 24 December 2026.
 - **All work happens in a new, empty folder.** The protections of the tools are tied to the open folder, so this keeps a stranger's code away from the person's files.
 - **It always continues by the fresh copy of itself** that comes with the list, because an installed copy can be old.
 - **It finds out whether there is a sandbox by trying** to write one small file outside the folder. No tool tells its model for certain, and an answer from a person who doesn't know the word is worth less.
-- **The project's commands start without the person's environment** (`env -i`) and, where that works, without install scripts.
+- **The project's commands start without the person's environment** (`env -i`) and, where that works, without install scripts. An install gets the proxy of the sandbox back, and a cache in the task's folder. Without them, `npm` in the sandbox of Claude Code doesn't find the registry (`ENOTFOUND`) and can't write to `~/.npm`. Tried on 24 December 2026.
 - **It asks before the project's tests run outside the sandbox,** and entries mention such tests in `notes`. Tried on 24 December 2026 in Claude Code 2.1.356 on macOS: inside the sandbox a web server can't start, nothing can connect to one that runs outside, and neither Chrome nor the browser that Playwright brings opens. The skill doesn't loosen the settings of the sandbox for that, because they would stay loose for everything else.
 - **It doesn't believe `gh` inside a sandbox.** There `gh auth status` says "The token in keyring is invalid" to people who are signed in, because it can't reach GitHub. Tried on 24 December 2026 in Claude Code. The skill asks people to turn the sandbox on, so many would have been sent to sign in again for nothing.
 - **`mktemp -d` always gets a template** (`"${TMPDIR:-/tmp}/name-XXXXXX"`). Without one, macOS uses a folder that the sandbox of Claude Code doesn't let anyone write to. Tried on 24 December 2026.
@@ -79,7 +79,7 @@ New decisions go at the end of the part they belong to, with their source.
 - **If the yes to the claim comes on a later day, the skill shows the text again,** because the date in it has moved, and the README promises that people see the exact text first.
 - **GitHub's private address is set from the start,** not offered at the end, when the commits already have the real one.
 - **The yes to the claim also covers changing it to "free again",** so that a task doesn't stay locked because the person has gone.
-- **The person says in their own words what changed,** and that opens the PR. This is the only step that no tool can do for them, and maintainers were promised it.
+- **The person says in their own words what changed,** and that opens the PR. This is the only step that no tool can do for them, and maintainers were promised it. The claim also promises that they check the result, so without that there is no PR either.
 - **After text that gives orders to AI tools, the skill stops** and offers to report it. A tool may refuse to post the report itself, as happened in a rehearsal, so the person also gets the text and the link.
 - **Hooks aren't used** to check the model. They need separate setup in each tool and still prove nothing to us.
 - **`npm run rehearse`** exists because a skill can only be tried by letting an agent follow it, and that must not happen in someone's project.

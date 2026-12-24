@@ -37,6 +37,20 @@ it('someone else has claimed it', async () => {
   expect(liveClaim(issue!, new Date())?.login).toBe('yossi-r');
 });
 
+it('"Fixes #1" ties a PR to the issue only when it goes into the default branch, as on GitHub', async () => {
+  const relation = async (base: string) => {
+    const { issue } = await read((world) => {
+      world.repos['example-owner/hebrew-dates']!.pulls[3] = {
+        title: 'Read a geresh', body: 'Fixes #1', author: 'dana-levi', association: 'NONE', state: 'OPEN', createdAt: '2026-12-20T09:00:00Z', closedAt: null,
+        base, branch: 'issue-1', from: 'dana-levi/hebrew-dates', comments: [], reviews: [], lineComments: [], checks: [],
+      };
+    }).task();
+    return issue?.pullRequests.map((pr) => pr.relation);
+  };
+  expect(await relation('main')).toEqual(['links to']);
+  expect(await relation('dev')).toEqual(['mentions']);
+});
+
 it('GitHub is not asked about a PR that is not there', async () => {
   await expect(fetchPullRequest(read().gh, 'example-owner/hebrew-dates', 9)).rejects.toThrow(/Could not resolve/);
 });

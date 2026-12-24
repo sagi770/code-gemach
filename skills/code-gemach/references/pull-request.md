@@ -4,7 +4,7 @@
 
 **1. Look again.** Run `task.graphql` once more. Is the task still free, apart from this person? What did maintainers write since the claim? Is the model that runs now still the one you checked, and which one should the PR name?
 
-Then `git fetch upstream BASE` in `repo/`. If the project has moved on, bring the branch up to date with `git rebase upstream/BASE`, and run the tests again.
+Then look into `.git`, as [safety.md](safety.md) says, and run `git fetch upstream BASE` in `repo/`. If the project has moved on, bring the branch up to date with `git rebase upstream/BASE`, and run the tests again.
 
 **2. See what becomes public.** In `repo/`:
 
@@ -37,19 +37,21 @@ Written with {tool} ({model}). {The contributor's words were translated from Heb
 ```
 
 - The first paragraph is the person's own answer from step 13, translated if needed. If `ai.pr_text_by` is `contributor`, all the text is theirs, and you only translate and correct language.
-- "By me" says only what the person really did. If they did nothing, leave the line out.
+- "By me" says only what the person really did.
 - The last line goes into the project's template too. With `ai.disclosure: nowhere`, leave it out.
-- A box that says something about the person ("I understand this code", "I tested it") is theirs to answer, truthfully. Ask them about each one. If the project requires a yes and the honest answer is no, there is no PR.
+- A box that says something about the person ("I understand this code", "I tested it") is theirs to answer, truthfully. Ask them about each one when you show the text. If you did it and the person didn't, write that next to the box. If the project requires a yes and the honest answer is no, there is no PR.
 - If the project wants a signed agreement (CLA) or a sign-off line in the commits, explain what it means. The person signs it, not you.
 
 **4. Show it, all in one message:** the title, the whole text with a translation, the commit messages, the name and address in them, and where it goes: from LOGIN/FORK to OWNER/REPO, into BASE. Wait for a yes. If it comes on a later day, do point 1 again before you send anything.
 
-**5. Send it,** after the look into `.git` that [safety.md](safety.md) asks for.
+**5. Send it,** after another look into `.git`.
 
 ```bash
 git push origin issue-NUMBER
-gh pr create --repo OWNER/REPO --base BASE --head LOGIN:issue-NUMBER --title "TITLE" --body-file ../pr.md
+gh pr create --repo OWNER/REPO --base BASE --head LOGIN:issue-NUMBER --title 'TITLE' --body-file ../pr.md
 ```
+
+In the person's own project there is no fork, and the head is only `issue-NUMBER`.
 
 If Git doesn't know who is signed in, let `gh` answer for this one command, and leave the person's settings alone: `git -c credential.helper='!gh auth git-credential' push origin issue-NUMBER`.
 
@@ -72,9 +74,9 @@ gh api repos/OWNER/REPO/pulls/PR/comments   # comments on lines of the code
 
 **3. Questions about an opinion, a choice, or the person themselves** go to the person. Don't invent an answer.
 
-**4. Make the changes** by steps 11 to 13 of [SKILL.md](../SKILL.md). The rules of the review and of the 400 lines hold here too.
+**4. When the person agrees, make the changes** by steps 11 to 13 of [SKILL.md](../SKILL.md). The rules of the review and of the 400 lines hold here too.
 
-**5. Draft the reply,** in the language of the project, with a translation. It answers each point: what changed, or why not. Show it together with the new commit messages. After a yes, push and post:
+**5. Draft the reply,** in the language of the PR, with a translation. It answers each point: what changed, or why not. Show it together with the new commit messages. After a yes, push and post:
 
 ```bash
 gh pr comment PR --repo OWNER/REPO --body-file reply.md

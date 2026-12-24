@@ -141,8 +141,10 @@ export class MadeUpGitHub {
 
   /** PRs of the project that name this issue, and whether GitHub would close it together with them. */
   private mentions(repo: string, number: number): { number: number; pull: Pull; closes: boolean }[] {
-    return Object.entries(this.repo(repo).pulls)
-      .map(([n, pull]) => ({ number: Number(n), pull, closes: new RegExp(`\\b(fix(e[sd])?|close[sd]?|resolve[sd]?):?\\s+(\\S+)?#${number}\\b`, 'i').test(pull.body) }))
+    const { pulls, defaultBranch } = this.repo(repo);
+    // Real GitHub ignores the closing words when the PR goes into another branch.
+    return Object.entries(pulls)
+      .map(([n, pull]) => ({ number: Number(n), pull, closes: pull.base === defaultBranch && new RegExp(`\\b(fix(e[sd])?|close[sd]?|resolve[sd]?):?\\s+(\\S+)?#${number}\\b`, 'i').test(pull.body) }))
       .filter(({ pull, closes }) => closes || new RegExp(`(#|/issues/)${number}\\b`).test(`${pull.title}\n${pull.body}`));
   }
 
