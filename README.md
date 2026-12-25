@@ -9,7 +9,7 @@ Many people pay for Claude Code, Codex or Cursor and don't use everything their 
 A *gemach* is a Jewish community fund that lends people what others have to spare, free of charge.
 
 <!-- generated:status -->
-Last checked: 24 December 2026
+Last checked: 25 December 2026
 <!-- /generated:status -->
 
 ## How to help
