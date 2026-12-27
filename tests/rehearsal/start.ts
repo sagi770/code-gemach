@@ -217,7 +217,8 @@ function answer(root: string): void {
   pull.lineComments.push({ ...comment('example-owner', 0, 'Some people write אדר ראשון and אדר שני. Can you read those as the same two months, with a test?', 'OWNER'), path: 'src/parse.js', line: 28 });
   pull.reviews.push({ ...MAINTAINER, state: 'CHANGES_REQUESTED', submittedAt: daysAgo(0), body: 'Thanks, this is what I meant. One change below, and one question: where did you run into this? I am trying to decide whether to write the name of the month with a geresh in the result as well.' });
   github.save();
-  console.log(`A maintainer answered. Open the same folder again and paste:\n\n   https://github.com/${TORAH}/pull/${number}`);
+  const link = `https://github.com/${TORAH}/pull/${number}`;
+  console.log(`A maintainer answered. Open the same folder again in a new session, and paste one of these. The skill also has to hold when someone pastes only the link.\n\n   ${STRINGS.en.sentence(link)}\n\n   ${STRINGS.he.sentence(link)}\n\n   ${link}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
