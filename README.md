@@ -33,6 +33,98 @@ No task is free right now. Do you maintain a Torah or Jewish project? [You can a
 
 <!-- generated:other -->
 
+### form-to-phone
+
+Turns a paper form into a small web app that is filled in on a phone, step by step. It gives back the original form as a PDF, with the answers written on it.
+
+Project: [sagi770/form-to-phone](https://github.com/sagi770/form-to-phone) · TypeScript · [agreed to AI-written code](https://github.com/sagi770/form-to-phone/issues/2)
+
+**Bug: An amount typed with a decimal comma becomes a hundred times larger** ([issue 2](https://github.com/sagi770/form-to-phone/issues/2))
+
+In a field for an amount of money, 1500,50 is read as 150,050. Nothing warns about it, and the wrong amount is written on the form that people sign and send. The number keypad of some iPhones has a comma and no point. A comma before the last one or two digits should count as a decimal point, and a comma in a wrong place should be refused.
+
+Small task · for anyone
+
+```markdown
+Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/form-to-phone/issues/2
+```
+
+**Bug: A question stays on the form when the question it depends on is hidden** ([issue 3](https://github.com/sagi770/form-to-phone/issues/3))
+
+A form can show a question only after a certain answer. When an earlier answer is changed, the next question disappears, but the one after it stays. Then an old answer is written on the form, or the form can't be finished because an answer is missing. An answer should count only while its question is shown.
+
+Medium task · for anyone
+
+```markdown
+Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/form-to-phone/issues/3
+```
+
+**Bug: When too many files are picked, the extra ones disappear without a message** ([issue 4](https://github.com/sagi770/form-to-phone/issues/4))
+
+A question that asks for documents can have a limit, such as two files. When three photos are picked together, the third one is dropped, and nothing on the screen says so. A form can be sent without one of its pages, and nobody knows. Every file that was left out should be named in a message.
+
+Small task · for anyone
+
+```markdown
+Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/form-to-phone/issues/4
+```
+
+**Bug: When a Word form is read, some cells, rows and options are skipped** ([issue 5](https://github.com/sagi770/form-to-phone/issues/5))
+
+A script reads a Word form, and the phone app is built from what it prints. Forms for the computer often have boxes to type in and drop-down lists, called content controls. The script skips cells and rows inside them, and the options of the lists, without a warning. So a question can be missing from the app. Nothing should be skipped.
+
+Small task · for anyone · needs Python 3
+
+```markdown
+Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/form-to-phone/issues/5
+```
+
+### tamlil-bot
+
+A Telegram bot that turns recordings into text: voice messages, audio and video files, and share links. It shows who said what, and can also summarize.
+
+Project: [sagi770/tamlil-bot](https://github.com/sagi770/tamlil-bot) · TypeScript · [agreed to AI-written code](https://github.com/sagi770/tamlil-bot/issues/1)
+
+**Bug: A good Google Drive link is refused when it has an account number in it** ([issue 1](https://github.com/sagi770/tamlil-bot/issues/1))
+
+When the address of a file is copied from the browser, Google sometimes puts the number of the signed-in account in it. The bot doesn't recognize such a link, and says that it doesn't lead to a recording, although the file is fine and shared. A link with a number should work exactly like a link without one.
+
+Small task · for anyone
+
+```markdown
+Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/tamlil-bot/issues/1
+```
+
+**Bug: Times disappear from a long transcript when more than one person speaks** ([issue 2](https://github.com/sagi770/tamlil-bot/issues/2))
+
+A long transcript comes as a text file, with the time in the recording next to every paragraph. When more than one person speaks, only the first paragraph of each turn has a time. In a lesson of an hour with one question at the end, there are hardly any times left, and it is hard to find a place in the recording. Every paragraph should have its time.
+
+Small task · for anyone
+
+```markdown
+Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/tamlil-bot/issues/2
+```
+
+**Bug: A long passage is sometimes cut in the middle of a word or a number** ([issue 3](https://github.com/sagi770/tamlil-bot/issues/3))
+
+The bot divides a transcript into paragraphs. When people speak for a long time without ending a sentence, the cut can fall inside a word, such as "beauti" and "ful", or inside a number: 3.5 is cut after the point. A paragraph should be cut only between two words.
+
+Small task · for anyone
+
+```markdown
+Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/tamlil-bot/issues/3
+```
+
+**Bug: Pressing the summary button twice makes two summaries, and both cost money** ([issue 4](https://github.com/sagi770/tamlil-bot/issues/4))
+
+Under a transcript there is a button that makes a summary with OpenAI. It stays there until the summary is sent, and another press makes a second summary. The owner of the bot pays for both, and both are sent. However many times the button is pressed, there should be one summary.
+
+Medium task · for anyone
+
+```markdown
+Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/tamlil-bot/issues/4
+```
+
 ### tifzoret
 
 Turns a list of words into a word-search puzzle in Hebrew that can be printed, with a solution page. It runs in the browser and is made for teachers and parents.
