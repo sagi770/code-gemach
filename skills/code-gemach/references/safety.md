@@ -12,13 +12,13 @@ touch ~/.code-gemach-check && rm ~/.code-gemach-check && echo "no sandbox"
 
 - **It fails** ("Operation not permitted", "Read-only file system"): there is a sandbox. Go on to check 2.
 - **It prints "no sandbox":** ask the person to turn it on, and run the check again when they say "ready".
-- **Only in Codex:** in a folder without Git it may start in a mode that can't write anywhere. If you can't write in the open folder either, `/permissions` solves that too.
+- **Only in Codex:** in a folder without Git it can start in a mode that refuses everything outside the sandbox and never asks. Then `git` and `gh` can't reach GitHub. In some versions you can't write in the open folder either. The change in the table solves both.
 
 | Tool | How the person turns it on |
 |---|---|
 | Claude Code | They type `/sandbox` and choose "Sandbox commands, with regular permissions". It is remembered for this folder. It works on macOS, Linux and WSL2 |
 | Claude Code without a `/sandbox` screen, as in the desktop app | With their yes, write `{"sandbox": {"enabled": true}}` to `.claude/settings.local.json` in the open folder. They open a new session in the same folder and paste their sentence again |
-| Codex | They type `/permissions` and choose the mode that writes only in this folder and asks about the rest |
+| Codex | They type `/permissions`, press Enter, and choose "Ask for approval" |
 | Cursor | Settings > Agents > Approvals & Execution > Auto-review |
 
 If there is still none, for example in Claude Code on Windows without WSL2, say: "There is no sandbox here, so the project's code can reach everything that you can. I'll show you each command that installs or runs it, and ask you first." Then do that, every time, also when the tool itself doesn't ask.
@@ -30,7 +30,7 @@ Before a command runs, either the person or a second model has to look at it.
 | Tool | Fine | Stop |
 |---|---|---|
 | Claude Code | Manual, Accept edits, Plan, Auto | Bypass permissions |
-| Codex | It asks for approval (`on-request`) | Full access, or approvals set to `never` |
+| Codex | Ask for approval, Approve for me (`on-request`) | Full Access, or approvals set to `never` |
 | Cursor | Auto-review, Allowlist | Run Everything |
 
 If your tool told you the mode, use that. If not, ask the person to look: in Claude Code it is written next to the box they type in (Shift+Tab changes it in the terminal), in Codex `/permissions` shows it, and in Cursor it is under Settings > Agents > Approvals & Execution.

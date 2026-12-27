@@ -34,7 +34,7 @@ The commands here are for bash and zsh. In another shell, do the same thing its 
 ### 1. Get ready
 
 - **The folder.** The open folder has to be empty. The tool's own settings folder, a copy of code-gemach, and earlier tasks (folders with a `progress.md`) don't count. If other files are there, stop. If a `progress.md` shows an unfinished task, offer to continue it first.
-- **The tools.** `git --version`, `gh --version` and `gh auth status` all work. In a sandbox `gh` can say that the sign-in is invalid when nothing is wrong with it. So before you believe that, run it outside the sandbox, with your tool's approval. If something is really missing, stop and explain how to get there. The person signs in themselves with `gh auth login`.
+- **The tools.** `git --version`, `gh --version` and `gh auth status` all work. In a sandbox `gh` can say that the sign-in is invalid when nothing is wrong with it. So before you believe that, run it outside the sandbox, with your tool's approval. If your tool refuses to even ask for that, the person has to change its mode first, as [references/stops.md](references/stops.md) says. If something is really missing, stop and explain how to get there. The person signs in themselves with `gh auth login`.
 - **A fresh copy of the list.** If this file is in a copy that you cloned just now, that is the one. If this is an installed skill, clone the list into a new temporary folder:
 
   ```bash
@@ -51,7 +51,7 @@ Then look up `OWNER/REPO#NUMBER` in `state/status.json`. If its state is `paused
 
 ### 3. Check the model
 
-`models.yml` in the fresh copy names the strong model families, each with the version it counts from. Newer versions count too. Compare it with the model that runs you, as your tool names it. If you don't know, ask the person to look: `/model` in Claude Code and Codex, the model menu in Cursor. In Cursor's Auto mode, ask them to pick a model by name.
+`models.yml` in the fresh copy names the strong model families, each with the version it counts from. Newer versions count too. Compare it with the model that runs you, as your tool names it. If you don't know, or know only a part of the name, ask the person which name they see: `/model` in Claude Code and Codex, the model menu in Cursor. In Cursor's Auto mode, ask them to pick a model by name.
 
 On a strong model, go on. On a weak or unknown one, say what [references/stops.md](references/stops.md) says, once. Go on only if they switched, or wrote "continue with" and the name of the model. A plain "yes" isn't enough.
 
@@ -145,7 +145,7 @@ Then ask two things, and wait for the answer:
 1. What did they see when they tried it?
 2. In their own words, what was wrong and what is different now?
 
-If they didn't try it, there is no PR yet, because the claim promised it. Offer an easier way, and wait. If the answer shows a misunderstanding, explain again. The first answer goes under "By me" in the PR text, and the second one becomes its first paragraph.
+If they didn't try it, there is no PR yet, because the claim promised it. Offer an easier way, in which they still pick what to try, and wait. Reading your results isn't trying it. If the answer shows a misunderstanding, explain again. The first answer goes under "By me" in the PR text, and the second one becomes its first paragraph.
 
 ### 14. Open the PR
 
