@@ -1,0 +1,19 @@
+repo: sagi770/tamlil-bot
+section: other
+what:
+  en: >-
+    A Telegram bot that turns recordings into text: voice messages, audio and video
+    files, and share links. It shows who said what, and can also summarize.
+  he: >-
+    בוט לטלגרם שהופך הקלטות לטקסט: הודעות קוליות, קובצי אודיו ווידאו וקישורי שיתוף.
+    הוא מראה מי אמר מה, ויכול גם לסכם.
+consent:
+  url: https://github.com/sagi770/tamlil-bot/issues/1
+  quote: >-
+    PRs written with AI are fine if the person who sends them checked the result
+    and can say what changed.
+notes: >-
+  npm run check is all that is needed, without keys and without network. Don't run
+  setup, doctor or dev, because they need the owner's keys. Part 2 of CLAUDE.md is for
+  installing a bot, so leave it. Texts for people are in src/strings/en.ts and he.ts,
+  and they change together.

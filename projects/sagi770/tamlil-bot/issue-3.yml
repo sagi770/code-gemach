@@ -1,0 +1,19 @@
+issue: https://github.com/sagi770/tamlil-bot/issues/3
+kind: bug
+title:
+  en: A long passage is sometimes cut in the middle of a word or a number
+  he: קטע ארוך נחתך לפעמים באמצע מילה או באמצע מספר
+summary:
+  en: >-
+    The bot divides a transcript into paragraphs. When people speak for a long time
+    without ending a sentence, the cut can fall inside a word, such as "beauti" and
+    "ful", or inside a number: 3.5 is cut after the point. A paragraph should be cut only
+    between two words.
+  he: >-
+    הבוט מחלק את התמליל לפסקאות. כשמדברים הרבה זמן בלי סוף משפט, החיתוך יכול ליפול
+    באמצע מילה, או באמצע מספר: 3.5 נחתך אחרי הנקודה. פסקה צריכה להיחתך רק בין שתי
+    מילים.
+expected_quote: >-
+  A passage is cut only between two words, so `beautiful` and `3.5` stay whole.
+size: small
+touches: none
