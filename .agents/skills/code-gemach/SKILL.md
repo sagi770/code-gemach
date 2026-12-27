@@ -153,7 +153,15 @@ Follow the first half of [references/pull-request.md](references/pull-request.md
 
 ### 15. Say what comes next
 
-"Here is your PR: {link}. A maintainer will look at it when they have time, and that can take weeks. Its automatic checks may wait for a maintainer too, which is normal for a first PR. Keep the folder that you opened for this. When someone answers, open the same folder again and give me the link."
+Say all of this in the person's language, in your own natural wording:
+
+"Here is your PR: {link}. A maintainer will look at it when they have time, and that can take weeks. Its automatic checks may wait for a maintainer too, which is normal for a first PR. Keep the folder that you opened for this. When someone answers, open the same folder again and paste this:"
+
+```text
+Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on {link}
+```
+
+Give them the sentence in their language, with the link of the PR in it. The next session doesn't know these instructions, so the link alone isn't enough.
 
 Write the PR's link in `progress.md`.
 
@@ -172,6 +180,7 @@ When the person says "stop", release the claim right away.
 ```markdown
 # OWNER/REPO, issue NUMBER
 
+- Before you do anything here, read `skills/code-gemach/SKILL.md` in full from a fresh clone of https://github.com/sagi770/code-gemach, and follow it.
 - Issue: {link}
 - Status: {working / waiting for the project / PR open / stopped}
 - Claim: {link to the comment}, until {date and time, UTC}

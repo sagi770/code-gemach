@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { parse } from 'yaml';
 import { hasClaimed, liveClaim, workingAssignees } from '../src/claims.js';
-import { FORM_URL, LIMITS } from '../src/constants.js';
+import { FORM_URL, LIMITS, LIST_URL } from '../src/constants.js';
 import { readModels, ROOT } from '../src/lists.js';
 import { STRINGS } from '../src/readme/strings.js';
 import { comment, issueFacts } from './helpers/facts.js';
@@ -89,6 +89,12 @@ describe.each(['code-gemach', 'examine'])('the skill %s', (skill) => {
 it('the form and the pasted sentence lead to the right place', () => {
   expect(read('references/stops.md')).toContain(FORM_URL);
   expect(STRINGS.en.sentence('')).toContain('skills/code-gemach/SKILL.md');
+});
+
+it('whoever comes back to their PR in a new session is led to the skill again', () => {
+  const [text = '', progress = ''] = read('SKILL.md').split(/^## progress\.md$/m);
+  expect(text).toContain(STRINGS.en.sentence('{link}'));
+  expect(progress).toContain(`read \`skills/code-gemach/SKILL.md\` in full from a fresh clone of ${LIST_URL}`);
 });
 
 it('doesn\'t name models itself, because models.yml does', () => {

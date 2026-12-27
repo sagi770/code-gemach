@@ -45,11 +45,16 @@ it('asks first for the link and for the yes, and requires both', () => {
   expect(box?.attributes.options).toEqual([{ label: expect.stringContaining(FORM.consent), required: true }]);
 });
 
+const texts = [
+  form.name, form.description,
+  ...form.body.flatMap(({ attributes: a }) => [a.label, a.description, a.value, ...(a.options ?? []).map((o) => (typeof o === 'string' ? o : o.label))]),
+].filter((text): text is string => text !== undefined && !/^\d$/.test(text));
+
 it('every text is in English and in Hebrew', () => {
-  const texts = [
-    form.name, form.description,
-    ...form.body.flatMap(({ attributes: a }) => [a.label, a.description, a.value, ...(a.options ?? []).map((o) => (typeof o === 'string' ? o : o.label))]),
-  ].filter((text): text is string => text !== undefined && !/^\d$/.test(text));
   expect(texts.length).toBeGreaterThan(20);
   for (const text of texts) expect(text).toMatch(/[A-Za-z]{2}[\s\S]*[א-ת]{2}/);
+});
+
+it('has no Latin word and no number inside a Hebrew sentence, because GitHub shows the form from left to right', () => {
+  for (const text of texts) expect(text.replace(/<[^>]+>/g, '')).not.toMatch(/[א-ת].*[A-Za-z\d]/);
 });

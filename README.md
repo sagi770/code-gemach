@@ -4,9 +4,9 @@
 
 **Lend your spare AI capacity to open source.**
 
-Many people pay for Claude Code, Codex or Cursor and don't use everything their plan gives them. This page lists open-source projects that agreed to get help. Pick a task, paste one sentence into your tool, and it works with you until the project has a finished, tested pull request (PR).
+Many people pay for Claude Code, Codex or Cursor (now Grok Build) and don't use everything their plan gives them. This page lists open-source projects that agreed to get help. Pick a task, paste one sentence into your tool, and it works with you until the project has a finished, tested pull request (PR).
 
-A *gemach* is a Jewish community fund that lends people what others have to spare, free of charge.
+A *gemach* is a Jewish community fund that lends people what others have to spare, free of charge. Here, people give their spare AI tokens, and projects get code.
 
 <!-- generated:status -->
 Last checked: 27 December 2026
@@ -15,11 +15,14 @@ Last checked: 27 December 2026
 ## How to help
 
 1. **Pick a task** from the list below.
-2. **Open a new, empty folder** in Claude Code, Codex or Cursor, and paste the task's sentence there. Keep the folder for when the maintainers answer.
+2. **Open a new, empty folder** in Claude Code, Codex or Cursor, and paste the task's sentence there. Keep the folder: when the maintainers answer, paste the sentence there again, with the link of your PR instead of the task's.
+   - In Codex in the terminal, first type `/permissions` and choose "Ask for approval". Without that it can't reach GitHub.
 3. **Stay close.** Your tool explains the task in your language, and asks you before anything is published in your name.
 
 You need a free GitHub account and a strong model: <!-- generated:models -->Claude Opus or Fable, or GPT Astra<!-- /generated:models -->.
 Use only what is left in your own plan. If your plan can buy extra usage by itself, switch that off first.
+
+So far this was tried in Claude Code and in Codex in the terminal, and not yet in Cursor.
 
 ## Torah and Jewish projects
 

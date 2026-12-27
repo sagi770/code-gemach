@@ -14,8 +14,15 @@ New decisions go at the end of the part they belong to, with their source.
 | Torah content | Texts and halachic rulings stay off the list. Calendar and zmanim tasks are allowed when the opinion is given, the right result has a known source, and a test compares the two. | A mistake can mislead people about halacha, and most people who review code can't catch it. |
 | Who approves an entry? | Every entry goes through Sagi. | The check sees facts. It can't tell whether an issue is really ready. |
 | How do we make sure that strong models are used? | The skill checks the model, and stops once if it is weak. It goes on only if the person names the weak model. | It runs on the contributor's computer, so it can only remind. A hard block would also stop newer and better models. |
-| What is there on the first day? | A quiet opening with a few general tasks. The list is announced when at least 5 Torah tasks from at least 3 projects are free. | Under these rules the Torah section starts almost empty, and it is what makes this list different. |
+| What is there on the first day? | A quiet opening with a few general tasks. The list is announced when at least 5 Torah tasks from at least 3 projects are free. (Changed on 27 December 2026, see below.) | Under these rules the Torah section starts almost empty, and it is what makes this list different. |
 | Name | `code-gemach`, in Hebrew גמ"ח קוד. | It says exactly what this is. |
+
+## Made by Sagi, 27 December 2026
+
+| Question | Decision | Why |
+|---|---|---|
+| Does the name change to "Token Gemach"? | No, it stays `code-gemach`. | Tokens are what people give, and code is what projects get. Both READMEs now say this in one sentence. |
+| When is the list announced? | Now, with eleven tasks from three projects, all of them his own. | The list needs projects, and their owners have to hear about it first. The article says openly that the Torah section is still empty. |
 
 ## Other ways that were considered
 
@@ -58,8 +65,9 @@ New decisions go at the end of the part they belong to, with their source.
 - **A merged PR counts as the one that closed an issue** only if GitHub says that it closes it, or if it was merged before the issue was closed. Otherwise a PR that mentions an old issue years later would get the credit.
 - **A PR from the list that was merged while its issue stays open** is written to the history once. The task leaves the list, and Sagi is told.
 - **Tasks that GitHub was never asked about are not shown,** so a new task appears only after its first check.
+- **The Hebrew half of the form has no English word and no number inside a sentence.** GitHub shows an issue form from left to right, and there they swap the parts of the sentence around them. Seen in the form itself on 27 December 2026.
 - **Hebrew lines that mix directions** carry an invisible mark (U+200F) before `·` and at the end of titles, and `&lrm;` before a command that starts with `/`. Without them GitHub shows the parts in the wrong order.
-- **Cursor:** its documentation moved to docs.grok.com, where it is called "Grok Build". Its home page and its users say Cursor, and so do we.
+- **Cursor:** its documentation moved to docs.grok.com, where it is called "Grok Build". Its home page and its users say Cursor, and so do we, with the new name in brackets the first time.
 
 ## The skill for contributors
 
@@ -80,6 +88,9 @@ New decisions go at the end of the part they belong to, with their source.
 - **`mktemp -d` always gets a template** (`"${TMPDIR:-/tmp}/name-XXXXXX"`). Without one, macOS uses a folder that the sandbox of Claude Code doesn't let anyone write to. Tried on 24 December 2026.
 - **The folder for the task, with `progress.md`, is made before the claim is posted.** It used to be made one step later. Both agents that tried the first tasks on the list noticed it. A session that ended in between would have left a claim that the next one doesn't know about.
 - **If the yes to the claim comes on a later day, the skill shows the text again,** because the date in it has moved, and the README promises that people see the exact text first.
+- **Whoever comes back to their PR pastes the whole sentence again, with the link of the PR.** People don't install the skill, so a new session doesn't know it, and the link of a PR names no instructions. The top of `progress.md` says the same, for people who paste only the link and for work that stopped in the middle. Rehearsed on 27 December 2026 with only the link: the agent read the skill, and gave that line as its only reason. With the earlier text an agent got there too, but only because it went and looked at the list's front page.
+- **The last message says all of step 15.** In the first trial in Codex it left out that an answer can take weeks and that automatic checks may wait. With the new line above it, three fresh Claude agents said everything. Both on 27 December 2026. It wasn't tried in Codex again.
+- **The READMEs tell people who use Codex in the terminal what to do before they paste.** In a new folder it starts without access to GitHub, so the sentence fails before the skill can be read. Seen in both trials on 27 December 2026. In the desktop app the mode is chosen in another place and starts differently ([OpenAI's page](https://learn.chatgpt.com/docs/permission-modes), read on the same day), and it wasn't tried.
 - **GitHub's private address is set from the start,** not offered at the end, when the commits already have the real one.
 - **The yes to the claim also covers changing it to "free again",** so that a task doesn't stay locked because the person has gone.
 - **The person says in their own words what changed,** and that opens the PR. This is the only step that no tool can do for them, and maintainers were promised it. The claim also promises that they check the result, so without that there is no PR either.

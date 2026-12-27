@@ -7,7 +7,7 @@ body:
       value: |
         Thank you! Send this form from the GitHub account that owns the repository. If the project belongs to an organization, a maintainer also has to say yes in the project itself, for example in a comment, because only there can everyone see who maintains it.
 
-        תודה! את הטופס שולחים מחשבון ה-GitHub שהמאגר שייך לו. אם הפרויקט שייך לארגון, צריך גם אישור של אחד המתחזקים בפרויקט עצמו, למשל בתגובה, כי רק שם כולם רואים מי מתחזק אותו.
+        <p dir="rtl">תודה! את הטופס שולחים מהחשבון שהמאגר שייך לו. אם הפרויקט שייך לארגון, צריך גם אישור של אחד המתחזקים בפרויקט עצמו, למשל בתגובה, כי רק שם כולם רואים מי מתחזק אותו.</p>
   - type: input
     id: project
     attributes:
@@ -20,12 +20,12 @@ body:
     attributes:
       label: Your OK · האישור שלך
       options:
-        - label: I maintain this project and agree to PRs written with AI tools, under the conditions below · הפרויקט הזה בתחזוקתי, ואפשר לשלוח אליו PR שנכתב עם כלי AI, לפי התנאים שבהמשך
+        - label: I maintain this project and agree to PRs written with AI tools, under the conditions below · הפרויקט הזה בתחזוקתי, ואפשר לשלוח אליו הצעות שינוי שנכתבו עם כלי בינה מלאכותית, לפי התנאים שבהמשך
           required: true
   - type: dropdown
     id: who
     attributes:
-      label: Who may send PRs? · מי יכול לשלוח PR?
+      label: Who may send PRs? · מי יכול לשלוח הצעות שינוי?
       description: Not everyone who uses the list is a programmer. · לא כל מי שמשתמש ברשימה יודע לתכנת.
       options:
         - Anyone who checked the result and can say what changed · כל מי שבדק את התוצאה ויודע להגיד מה השתנה
@@ -36,15 +36,15 @@ body:
   - type: input
     id: only-label
     attributes:
-      label: Only issues with one label? · רק issues עם תווית מסוימת?
-      description: Write the name of the label. Leave this empty if any open issue is fine. · כותבים את שם התווית. אם כל issue פתוח מתאים, משאירים ריק.
+      label: Only issues with one label? · רק משימות עם תווית מסוימת?
+      description: Write the name of the label. Leave this empty if any open issue is fine. · כותבים את שם התווית. אם כל משימה פתוחה מתאימה, משאירים ריק.
       placeholder: help wanted
   - type: dropdown
     id: claim
     attributes:
       label: How does someone take a task? · איך תופסים משימה?
       options:
-        - With a comment on the issue, for 5 days · בתגובה ב-issue, ל-5 ימים
+        - With a comment on the issue, for 5 days · בתגובה בדף המשימה, לחמישה ימים
         - They ask, and wait until I assign them · מבקשים, ומחכים שאשייך את המשימה
         - With a command that our bot understands (please write it at the end) · בפקודה שהבוט שלנו מבין (כדאי לכתוב אותה בסוף)
       default: 0
@@ -61,8 +61,8 @@ body:
   - type: dropdown
     id: license
     attributes:
-      label: Does the project have the MIT license? · האם הרישיון של הפרויקט הוא MIT?
-      description: The list has only MIT projects. · ברשימה יש רק פרויקטים עם רישיון MIT.
+      label: "Does the project have the MIT license? · MIT: האם זה הרישיון של הפרויקט?"
+      description: The list has only MIT projects. · ברשימה יש רק פרויקטים עם הרישיון הזה.
       options:
         - It does · כן
         - Not yet, but I'm ready to move to it · עדיין לא, אבל אפשר לעבור אליו
@@ -73,4 +73,4 @@ body:
     id: conditions
     attributes:
       label: Other conditions · תנאים נוספים
-      description: For example what every PR needs, how to mention AI, or which issues to start with. · לדוגמה מה צריך להיות בכל PR, איך להזכיר AI, או מאילו issues להתחיל.
+      description: For example what every PR needs, how to mention AI, or which issues to start with. · לדוגמה מה צריך להיות בכל הצעת שינוי, איך לציין שהקוד נכתב עם בינה מלאכותית, או מאילו משימות להתחיל.
