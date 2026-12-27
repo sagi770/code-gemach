@@ -1,0 +1,19 @@
+repo: sagi770/form-to-phone
+section: other
+what:
+  en: >-
+    Turns a paper form into a small web app that is filled in on a phone, step by step.
+    It gives back the original form as a PDF, with the answers written on it.
+  he: >-
+    הופך טופס נייר לאפליקציה קטנה שממלאים בטלפון, שלב אחרי שלב. בסוף מקבלים את
+    הטופס המקורי כקובץ PDF, עם התשובות כתובות עליו.
+consent:
+  url: https://github.com/sagi770/form-to-phone/issues/2
+  quote: >-
+    PRs written with AI are fine if the person who sends them checked the result
+    and can say what changed.
+notes: >-
+  npm run typecheck && npm test is enough. The browser tests (npm run test:e2e) need a
+  web server and Chromium, a sandbox usually blocks both, and they run on the PR by
+  themselves. Everything on screen is in Hebrew, right to left. Only invented people in
+  tests.

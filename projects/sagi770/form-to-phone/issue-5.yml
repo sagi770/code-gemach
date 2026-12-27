@@ -1,0 +1,23 @@
+issue: https://github.com/sagi770/form-to-phone/issues/5
+kind: bug
+title:
+  en: When a Word form is read, some cells, rows and options are skipped
+  he: כשקוראים טופס Word, חלק מהתאים, מהשורות ומהאפשרויות נשמטים
+summary:
+  en: >-
+    A script reads a Word form, and the phone app is built from what it prints. Forms for
+    the computer often have boxes to type in and drop-down lists, called content
+    controls. The script skips cells and rows inside them, and the options of the lists,
+    without a warning. So a question can be missing from the app. Nothing should be
+    skipped.
+  he: >-
+    סקריפט קורא טופס Word, ולפי מה שהוא מדפיס בונים את האפליקציה לטלפון. בטפסים
+    שממלאים במחשב יש הרבה פעמים תיבות למילוי ורשימות לבחירה (content controls).
+    הסקריפט מדלג בלי אזהרה על תאים ושורות שבתוכן, ועל האפשרויות של הרשימות. כך יכולה
+    להיעלם שאלה מהאפליקציה. שום דבר לא צריך להישמט.
+expected_quote: >-
+  Text inside a content control is printed like any other text, and a drop-down list is
+  followed by its options.
+size: small
+touches: none
+needs: [Python 3]
