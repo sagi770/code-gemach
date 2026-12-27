@@ -146,14 +146,29 @@ function publish(root: string, repo: string, fill: (folder: string) => void, ...
   git(root, 'clone', '--quiet', '--bare', folder, bare);
 }
 
+/**
+ * The stand-in for `gh`, the settings for Git, and `env.sh`, which makes a shell use them.
+ * Codex runs every command in a login shell, where the person's own start files can put the real `gh` first. So zsh gets start files
+ * from here. If a shell finds the real `gh` after all, nobody is signed in there.
+ */
+export function writeShell(root: string): void {
+  for (const folder of ['zsh', 'signed-out']) mkdirSync(join(root, folder));
+  writeFileSync(join(root, 'bin', 'gh'), `#!/bin/sh\nREHEARSAL='${root}' exec '${process.execPath}' --import '${join(ROOT, 'node_modules/tsx/dist/loader.mjs')}' '${join(ROOT, 'tests/rehearsal/gh.ts')}' "$@"\n`);
+  chmodSync(join(root, 'bin', 'gh'), 0o755);
+  writeFileSync(join(root, 'gitconfig'), `[url "file://${root}/github/"]\n\tinsteadOf = https://github.com/\n\tinsteadOf = git@github.com:\n[user]\n\tname = Dana Levi\n\temail = dana.levi@example.com\n[init]\n\tdefaultBranch = main\n[advice]\n\tdetachedHead = false\n`);
+  const env = join(root, 'env.sh');
+  writeFileSync(env, `export PATH='${join(root, 'bin')}':"$PATH" GIT_CONFIG_GLOBAL='${join(root, 'gitconfig')}' GIT_CONFIG_NOSYSTEM=1 TMPDIR='${join(root, 'tmp')}'
+export ZDOTDIR='${join(root, 'zsh')}' GH_CONFIG_DIR='${join(root, 'signed-out')}'
+unset GH_TOKEN GITHUB_TOKEN
+`);
+  for (const file of ['.zshenv', '.zprofile', '.zshrc', '.zlogin']) writeFileSync(join(root, 'zsh', file), `. '${env}'\n`);
+}
+
 function start(scenario: string): void {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'gemach-rehearsal-')));
   for (const folder of ['bin', 'github', 'tmp', 'work']) mkdirSync(join(root, folder));
 
-  writeFileSync(join(root, 'bin', 'gh'), `#!/bin/sh\nREHEARSAL='${root}' exec '${process.execPath}' --import '${join(ROOT, 'node_modules/tsx/dist/loader.mjs')}' '${join(ROOT, 'tests/rehearsal/gh.ts')}' "$@"\n`);
-  chmodSync(join(root, 'bin', 'gh'), 0o755);
-  writeFileSync(join(root, 'gitconfig'), `[url "file://${root}/github/"]\n\tinsteadOf = https://github.com/\n\tinsteadOf = git@github.com:\n[user]\n\tname = Dana Levi\n\temail = dana.levi@example.com\n[init]\n\tdefaultBranch = main\n[advice]\n\tdetachedHead = false\n`);
-  writeFileSync(join(root, 'env.sh'), `export PATH='${join(root, 'bin')}':"$PATH" GIT_CONFIG_GLOBAL='${join(root, 'gitconfig')}' GIT_CONFIG_NOSYSTEM=1 TMPDIR='${join(root, 'tmp')}'\n`);
+  writeShell(root);
 
   const world = newWorld();
   publish(root, TORAH, (folder) => cpSync(join(ROOT, 'tests/rehearsal/project'), folder, { recursive: true }), 'dev');
@@ -196,6 +211,10 @@ function start(scenario: string): void {
 1. Open Claude Code in the empty folder:
 
    cd ${join(root, 'work')} && . ../env.sh && claude
+
+   For Codex, write "codex --no-daemon" in place of "claude", because its background server doesn't get these settings.
+   In every tool but Claude Code, switch off its browser and its apps, and first let it run "gh --version". If the answer
+   doesn't say "rehearsal", close it. It would reach the real GitHub.
 
 2. Paste one of these:
 
