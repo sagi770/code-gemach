@@ -83,6 +83,7 @@ New decisions go at the end of the part they belong to, with their source.
 - **After text that gives orders to AI tools, the skill stops** and offers to report it. A tool may refuse to post the report itself, as happened in a rehearsal, so the person also gets the text and the link.
 - **Hooks aren't used** to check the model. They need separate setup in each tool and still prove nothing to us.
 - **`npm run rehearse`** exists because a skill can only be tried by letting an agent follow it, and that must not happen in someone's project.
+- **A rehearsal has its own start files for zsh, and an empty folder for the sign-in of `gh`.** Codex runs every command in a login shell. There, Homebrew's line in `~/.zprofile` put the real `gh` first, with the real sign-in. It was found on 27 December 2026, before the first trial in Codex.
 
 ## The skill for Sagi
 

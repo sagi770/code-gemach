@@ -1,5 +1,5 @@
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +10,7 @@ import type { GitHub } from '../../src/github/client.js';
 import { fetchPullRequest, fetchTask } from '../../src/github/facts.js';
 import { TORAH_FOLDER, TORAH_TASK } from '../helpers/entries.js';
 import { MadeUpGitHub, type World } from './github.js';
-import { ISSUE, newWorld, SCENARIOS } from './start.js';
+import { ISSUE, newWorld, SCENARIOS, writeShell } from './start.js';
 
 /** Our own code, reading the made-up GitHub. */
 function read(change?: (world: World) => void) {
@@ -64,6 +64,26 @@ it('asking for help changes nothing', () => {
     const world = JSON.parse(readFileSync(join(root, 'world.json'), 'utf8')) as World;
     expect(Object.keys(world.repos)).toEqual(Object.keys(newWorld().repos));
     expect(world.log).toHaveLength(1);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+// Codex starts every command in a login shell. There, a line like Homebrew's in the person's own start files puts the real gh first.
+it.skipIf(spawnSync('zsh', ['-c', 'true']).status !== 0)('every shell finds the stand-in, and nothing that signs in the real gh', () => {
+  const root = mkdtempSync(join(tmpdir(), 'gemach-shell-'));
+  try {
+    for (const folder of ['bin', 'home/real']) mkdirSync(join(root, folder), { recursive: true });
+    writeFileSync(join(root, 'home/real/gh'), '#!/bin/sh\n', { mode: 0o755 });
+    writeFileSync(join(root, 'home/.zprofile'), `export PATH='${root}/home/real':"$PATH" GH_TOKEN=secret\n`);
+    writeShell(root);
+    const inShell = (options: string): string[] =>
+      execFileSync('/bin/sh', ['-c', `. '${root}/env.sh' && exec zsh ${options} 'command -v gh; echo "token: $GH_TOKEN"; echo "sign-in: $GH_CONFIG_DIR"'`], {
+        encoding: 'utf8', env: { HOME: join(root, 'home'), PATH: process.env['PATH'], GH_TOKEN: 'secret' },
+      }).trim().split('\n');
+    const shells = ['-c', '-lc', '-lic'].map((options) => [options, ...inShell(options)]);
+    expect(shells).toEqual(['-c', '-lc', '-lic'].map((options) => [options, `${root}/bin/gh`, 'token: ', `sign-in: ${root}/signed-out`]));
+    expect(readdirSync(join(root, 'signed-out'))).toEqual([]);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
