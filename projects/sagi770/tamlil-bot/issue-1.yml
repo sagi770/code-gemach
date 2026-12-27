@@ -1,0 +1,19 @@
+issue: https://github.com/sagi770/tamlil-bot/issues/1
+kind: bug
+title:
+  en: A good Google Drive link is refused when it has an account number in it
+  he: קישור תקין ל-Google Drive נדחה כשיש בו מספר של חשבון Google
+summary:
+  en: >-
+    When the address of a file is copied from the browser, Google sometimes puts the
+    number of the signed-in account in it. The bot doesn't recognize such a link, and
+    says that it doesn't lead to a recording, although the file is fine and shared. A
+    link with a number should work exactly like a link without one.
+  he: >-
+    כשמעתיקים כתובת של קובץ מהדפדפן, Google מוסיף לה לפעמים מספר של החשבון שמחוברים
+    אליו. הבוט לא מזהה קישור כזה, ועונה שהקישור לא מוביל להקלטה, גם כשהקובץ תקין
+    ומשותף. קישור עם מספר צריך לעבוד בדיוק כמו קישור בלי מספר.
+expected_quote: >-
+  A link with an account number gives the same result as the same link without it.
+size: small
+touches: none

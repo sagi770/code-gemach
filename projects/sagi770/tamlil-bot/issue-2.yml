@@ -1,0 +1,20 @@
+issue: https://github.com/sagi770/tamlil-bot/issues/2
+kind: bug
+title:
+  en: Times disappear from a long transcript when more than one person speaks
+  he: הזמנים נעלמים מתמליל ארוך כשמדברים בו כמה אנשים
+summary:
+  en: >-
+    A long transcript comes as a text file, with the time in the recording next to every
+    paragraph. When more than one person speaks, only the first paragraph of each turn
+    has a time. In a lesson of an hour with one question at the end, there are hardly any
+    times left, and it is hard to find a place in the recording. Every paragraph should
+    have its time.
+  he: >-
+    תמליל ארוך מגיע כקובץ טקסט, וליד כל פסקה כתוב מתי היא נאמרה בהקלטה. כשמדברים כמה
+    אנשים, הזמן כתוב רק במקומות שבהם הדיבור עובר מאדם לאדם. בשיעור של שעה עם שאלה
+    אחת בסוף כמעט לא נשארים זמנים, וקשה למצוא מקום בהקלטה. לכל פסקה צריך להיות זמן.
+expected_quote: >-
+  every paragraph after the first one of a turn starts with its own time
+size: small
+touches: none
