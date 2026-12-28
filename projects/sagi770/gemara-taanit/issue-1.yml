@@ -1,0 +1,32 @@
+issue: https://github.com/sagi770/gemara-taanit/issues/1
+kind: feature
+title:
+  en: >-
+    Write the summary of a recorded lesson of 15 October 2025, 16 minutes
+  he: >-
+    לסכם את השיעור ״תענית, דף יז עמוד א״, 16 דקות
+summary:
+  en: >-
+    The lesson was recorded and transcribed, and it has no summary, so nobody can find
+    what was said in it. Write one file in Hebrew by the guide of the project: the
+    question, how the lesson unfolded, who asked and who answered, the sources and the
+    conclusions, each with its time. A check compares the quotes with the transcript. The
+    transcript is not public: ask for it in the issue.
+  he: >-
+    השיעור הוקלט ותומלל, ואין לו סיכום, אז אי אפשר למצוא מה נאמר בו. צריך לכתוב קובץ אחד
+    בעברית לפי המדריך של הפרויקט: השאלה, מהלך השיעור, מי שאל ומי ענה, המקורות והמסקנות,
+    עם הדקה של כל דבר. בדיקה אוטומטית משווה את הציטוטים לתמלול. התמלול לא ציבורי, ומבקשים
+    אותו במשימה.
+expected_quote: >-
+  קובץ אחד חדש בעברית, content/lessons/2025-10-15.md, שעובר את הבדיקה ואומר רק מה שנאמר
+  בשיעור. ליד כל דבר כתוב הזמן שלו בהקלטה, ובכל מסקנה נשארו כל התנאים שלה.
+size: small
+touches: lesson
+lesson:
+  permission: >-
+    את הספרייה פתח שגיא טויל, שמנהל אותה, ב־29.12.2026. מי שלימד את השיעורים עוד לא נשאל.
+    אם הוא יבקש, הספרייה תשתנה או תוסר.
+  check: npm run check -- 2025-10-15
+  approver: >-
+    שגיא טויל, שמנהל את הספרייה
+needs: [עברית (Hebrew), "התמלול: מבקשים אותו במשימה"]
