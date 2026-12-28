@@ -9,7 +9,7 @@ Many people pay for Claude Code, Codex or Cursor (now Grok Build) and don't use 
 A *gemach* is a Jewish community fund that lends people what others have to spare, free of charge. Here, people give their spare AI tokens, and projects get code.
 
 <!-- generated:status -->
-Last checked: 28 December 2026 · Finished so far: 1 task
+Last checked: 28 December 2026 · Finished so far: 2 tasks
 <!-- /generated:status -->
 
 ## How to help
@@ -50,16 +50,6 @@ Medium task · for anyone
 
 ```markdown
 Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/form-to-phone/issues/3
-```
-
-**Bug: When too many files are picked, the extra ones disappear without a message** ([issue 4](https://github.com/sagi770/form-to-phone/issues/4))
-
-A question that asks for documents can have a limit, such as two files. When three photos are picked together, the third one is dropped, and nothing on the screen says so. A form can be sent without one of its pages, and nobody knows. Every file that was left out should be named in a message.
-
-Small task · for anyone
-
-```markdown
-Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/form-to-phone/issues/4
 ```
 
 **Bug: When a Word form is read, some cells, rows and options are skipped** ([issue 5](https://github.com/sagi770/form-to-phone/issues/5))
