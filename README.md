@@ -28,7 +28,23 @@ So far this was tried in Claude Code and in Codex in the terminal, and not yet i
 
 <!-- generated:torah -->
 
-No task is free right now. Do you maintain a Torah or Jewish project? [You can add it here](https://github.com/sagi770/code-gemach/issues/new?template=add-my-project.yml).
+### gemara-taanit
+
+Recorded Torah lessons in Hebrew, and a summary of each one, in which everything has its time in the recording. The transcripts aren't public.
+
+Project: [sagi770/gemara-taanit](https://github.com/sagi770/gemara-taanit) · JavaScript · [agreed to AI-written code](https://github.com/sagi770/gemara-taanit/blob/main/CONTRIBUTING.md)
+
+About the license: The MIT license covers the code. The lessons belong to the people who gave them.
+
+**Feature: Write the summary of a recorded lesson of 15 October 2025, 16 minutes** ([issue 1](https://github.com/sagi770/gemara-taanit/issues/1))
+
+The lesson was recorded and transcribed, and it has no summary, so nobody can find what was said in it. Write one file in Hebrew by the guide of the project: the question, how the lesson unfolded, who asked and who answered, the sources and the conclusions, each with its time. A check compares the quotes with the transcript. The transcript is not public: ask for it in the issue.
+
+Small task · for anyone · the summary of a lesson · needs עברית (Hebrew), התמלול: מבקשים אותו במשימה
+
+```markdown
+Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/gemara-taanit/issues/1
+```
 
 <!-- /generated:torah -->
 

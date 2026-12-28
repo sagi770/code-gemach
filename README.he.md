@@ -28,7 +28,23 @@
 
 <!-- generated:torah -->
 
-כרגע אין כאן משימה פנויה. אם יש לך פרויקט תורני או יהודי, [אפשר להוסיף אותו כאן](https://github.com/sagi770/code-gemach/issues/new?template=add-my-project.yml).
+### פרויקט gemara-taanit
+
+שיעורים במסכת תענית: שיעורי תורה מוקלטים, וסיכום של כל שיעור, עם הזמן של כל דבר בהקלטה. התמלולים עצמם לא ציבוריים.
+
+המאגר: [sagi770/gemara-taanit](https://github.com/sagi770/gemara-taanit) ‏· JavaScript ‏· [הסכמה לקוד שנכתב עם AI](https://github.com/sagi770/gemara-taanit/blob/main/CONTRIBUTING.md)
+
+לגבי הרישיון: רישיון MIT חל על הקוד. השיעורים עצמם שייכים למי שלימד אותם.
+
+**תוספת: לסכם את השיעור ״תענית, דף יז עמוד א״, 16 דקות‏** ([issue 1](https://github.com/sagi770/gemara-taanit/issues/1))
+
+השיעור הוקלט ותומלל, ואין לו סיכום, אז אי אפשר למצוא מה נאמר בו. צריך לכתוב קובץ אחד בעברית לפי המדריך של הפרויקט: השאלה, מהלך השיעור, מי שאל ומי ענה, המקורות והמסקנות, עם הדקה של כל דבר. בדיקה אוטומטית משווה את הציטוטים לתמלול. התמלול לא ציבורי, ומבקשים אותו במשימה.
+
+משימה קטנה ‏· מתאימה לכולם ‏· סיכום של שיעור ‏· צריך עברית (Hebrew), התמלול: מבקשים אותו במשימה
+
+```markdown
+לשכפל את https://github.com/sagi770/code-gemach לתיקייה זמנית, לקרוא ממנה את skills/code-gemach/SKILL.md במלואו, ולעבוד לפיו על https://github.com/sagi770/gemara-taanit/issues/1
+```
 
 <!-- /generated:torah -->
 
