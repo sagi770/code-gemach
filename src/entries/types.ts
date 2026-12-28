@@ -27,8 +27,9 @@ export interface TaskEntry {
   summary: Bilingual;
   expected_quote: string;
   size: 'small' | 'medium' | 'large';
-  touches: 'none' | 'calendar';
+  touches: 'none' | 'calendar' | 'lesson';
   calendar?: { opinion: string; source: string; test: string };
+  lesson?: { permission: string; check: string; approver: string };
   needs: string[];
   unrelated_prs: number[];
 }

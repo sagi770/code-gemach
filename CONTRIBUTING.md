@@ -28,7 +28,10 @@ Add https://github.com/OWNER/REPO/issues/NUMBER to the list in https://github.co
 
 A project can have up to 5 tasks on the list, and one PR can add up to 5.
 
-**Torah content.** We don't list changes to the text of Torah sources, including vowels, punctuation, translations and digitized books, and we don't list anything that decides or rewords halacha. This holds also for what looks like a plain typo. Tasks about the calendar and zmanim are welcome when the issue says which opinion to follow (or none is involved), a known source has the right result, and the PR can have a test against that source.
+**Torah content.** We don't list changes to the text of Torah sources, including vowels, punctuation, translations and digitized books, and we don't list anything that decides or rewords halacha. This holds also for what looks like a plain typo. Two kinds of tasks are welcome:
+
+- **The calendar and zmanim,** when the issue says which opinion to follow (or none is involved), a known source has the right result, and the PR can have a test against that source.
+- **The summary of a recorded lesson,** when the person who gave the lesson agreed to publish it, its transcript is public, a check in the project compares the quotes with the transcript, and somebody who knows the lesson approves the summary before it is published. The summary tells who said what, with every condition that came with it. It isn't a ruling, and it doesn't change the words of a source.
 
 ## How a project agrees
 
@@ -130,8 +133,9 @@ calendar:
 | `summary.en`, `summary.he` | What happens today and what should happen, for someone who doesn't know the project. 60 to 400 characters. |
 | `expected_quote` | The exact words, from the issue or from a maintainer's comment in it, that say what the right result is. 20 to 300 characters. If there are none, the issue isn't ready. |
 | `size` | `small` (one or two files), `medium` (several files in one part of the project) or `large` (several parts). It tells people whether the task fits what is left in their plan. |
-| `touches` | `calendar`, when it has to do with the Jewish calendar or zmanim. Otherwise `none`. |
+| `touches` | `calendar`, when it has to do with the Jewish calendar or zmanim. `lesson`, for the summary of a recorded lesson. Otherwise `none`. |
 | `calendar.opinion`, `calendar.source`, `calendar.test` | Only with `touches: calendar`, and then all three: which opinion the issue asks for or why none is involved, where the right result is known from, and how a test compares the two. |
+| `lesson.permission`, `lesson.check`, `lesson.approver` | Only with `touches: lesson`, and then all three: who agreed to publish the lesson and when, the command that compares the summary with the transcript, and who reads the summary before it is published. |
 | `needs` | Only if there is something: what a contributor must have besides a computer and the tool, such as `[Windows]`. |
 | `unrelated_prs` | Only if there are any: numbers of PRs that mention the issue but don't solve it, such as `[14]`. Explain them in your PR. |
 

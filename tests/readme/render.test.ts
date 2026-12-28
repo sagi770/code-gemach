@@ -2,7 +2,7 @@ import { parseProject, parseTask } from '../../src/entries/parse.js';
 import type { LoadedProject, LoadedTask } from '../../src/entries/types.js';
 import { type ListData, type Parts, renderParts } from '../../src/readme/render.js';
 import type { FinishedTask, TaskStatus } from '../../src/state.js';
-import { edit, OTHER_FOLDER, OTHER_PROJECT, OTHER_TASK, TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK } from '../helpers/entries.js';
+import { edit, LESSON, OTHER_FOLDER, OTHER_PROJECT, OTHER_TASK, TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK } from '../helpers/entries.js';
 
 const project = (text: string, folder: string): LoadedProject => {
   const { loaded, findings } = parseProject(text, `${folder}/project.yml`);
@@ -163,6 +163,12 @@ describe('what is shown', () => {
     expect(he).toContain('\nמשימה קטנה · מתאימה לאנשים שקוראים קוד · נוגעת ללוח העברי · צריך Windows, a printer\n');
     expect(en).toContain('\nAbout the license: The book texts are not covered.\n');
     expect(he).toContain('\nלגבי הרישיון: טקסטים של ספרים לא כלולים.\n');
+  });
+
+  it('the summary of a lesson says what it is', () => {
+    const list = data({ projects: [project(TORAH_PROJECT, TORAH_FOLDER)], tasks: [task(edit(TORAH_TASK, /touches: calendar\n[\s\S]*$/, LESSON), TORAH_FOLDER)] });
+    expect(renderParts(list, 'en').torah).toContain('\nSmall task · for anyone · the summary of a lesson\n');
+    expect(hebrew(list).torah).toContain('\nמשימה קטנה · מתאימה לכולם · סיכום של שיעור\n');
   });
 });
 

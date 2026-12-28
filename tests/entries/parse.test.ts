@@ -1,6 +1,6 @@
 import { parseProject, parseTask } from '../../src/entries/parse.js';
 import {
-  OTHER_FOLDER, OTHER_PROJECT, OTHER_TASK, TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK, edit,
+  LESSON, OTHER_FOLDER, OTHER_PROJECT, OTHER_TASK, TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK, edit,
 } from '../helpers/entries.js';
 
 const P = `${TORAH_FOLDER}/project.yml`;
@@ -168,7 +168,7 @@ describe('A7 text', () => {
 describe('E Torah content', () => {
   it('E1 limits', () => {
     expect(messages(task(edit(TORAH_TASK, 'touches: calendar', 'touches: text')))).toEqual([
-      "E1 touches must be none or calendar. We don't list changes to Torah texts or to halachic rulings.",
+      "E1 touches must be none, calendar or lesson. We don't list changes to Torah texts or to halachic rulings.",
     ]);
   });
 
@@ -176,6 +176,17 @@ describe('E Torah content', () => {
     const wanted = 'E2 A calendar or zmanim task needs calendar.opinion, calendar.source and calendar.test.';
     expect(messages(task(edit(TORAH_TASK, /calendar:\n[\s\S]*$/, '')))).toEqual([wanted]);
     expect(messages(task(edit(TORAH_TASK, / {2}source: >-\n.*\n/, '')))).toEqual([wanted]);
+  });
+
+  it('E3 the summary of a lesson', () => {
+    const lesson = edit(TORAH_TASK, /touches: calendar\n[\s\S]*$/, LESSON);
+    const good = task(lesson);
+    expect(good.findings).toEqual([]);
+    expect(good.loaded?.entry).toMatchObject({ touches: 'lesson', lesson: { check: 'npm run check -- 2026-12-01', approver: 'The teacher' } });
+    expect(good.loaded?.entry.calendar).toBeUndefined();
+    const wanted = 'E3 The summary of a lesson needs lesson.permission, lesson.check and lesson.approver.';
+    expect(messages(task(edit(lesson, /lesson:\n[\s\S]*$/, '')))).toEqual([wanted]);
+    expect(messages(task(edit(lesson, / {2}approver: >-\n.*\n/, '')))).toEqual([wanted]);
   });
 });
 

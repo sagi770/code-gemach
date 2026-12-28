@@ -9,6 +9,7 @@ Review a change before it is sent to an open-source project. A maintainer will s
 - The project's rules: {paths, for example repo/CONTRIBUTING.md and repo/AGENTS.md}
 - The right result, in the project's words: "{expected_quote}"
 - {For a calendar task: the source of the right result and how it is compared}
+- {For the summary of a lesson: the transcript. Read all of it, and compare every question, answer and conclusion with it. Who said it, and is a condition missing?}
 - The project with the change in it: {path of repo/}. The change by itself: {path of change.diff}
 - How to run the tests: {the exact command, what runs in the sandbox, and what the person agreed to run outside it}
 

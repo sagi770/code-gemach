@@ -104,7 +104,7 @@ function taskBlock(project: LoadedProject, { entry }: LoadedTask, language: Lang
   const facts = [
     strings.size[entry.size],
     strings.for[project.entry.for],
-    ...(entry.touches === 'calendar' ? [strings.calendar] : []),
+    ...(entry.touches === 'none' ? [] : [strings[entry.touches]]),
     ...(entry.needs.length > 0 ? [strings.needs(entry.needs.map(escapeMarkdown).join(', '))] : []),
   ];
   return [
