@@ -24,6 +24,12 @@ New decisions go at the end of the part they belong to, with their source.
 | Does the name change to "Token Gemach"? | No, it stays `code-gemach`. | Tokens are what people give, and code is what projects get. Both READMEs now say this in one sentence. |
 | When is the list announced? | Now, with eleven tasks from three projects, all of them his own. | The list needs projects, and their owners have to hear about it first. The article says openly that the Torah section is still empty. |
 
+## Made by Sagi, 28 December 2026
+
+| Question | Decision | Why |
+|---|---|---|
+| Summaries of recorded lessons | Allowed, when the person who gave the lesson agreed to publish it, the transcript is public, a check compares the quotes with it, and somebody who knows the lesson approves every summary. | A summary repeats what somebody else said, and the transcript shows whether it does. The danger that is left is a conclusion without its condition, and no check finds that: in a private library of 69 lessons, 45 of 639 lines with conclusions had to be corrected after they were compared with the transcripts, most of them for that reason or because it did not say whose opinion it was. So a person who knows the lesson reads each one. |
+
 ## Other ways that were considered
 
 - **Building on [Good First Token](https://github.com/meanwhileso/goodfirsttoken),** a hosted service where an agent claims an issue. It solves claiming, but it is in English only, people have to sign in to its server, and entry and approval would follow its rules.

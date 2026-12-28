@@ -110,7 +110,7 @@ class Reader {
         const value = isScalar(node) ? String(node.value) : '';
         if (field.values.includes(value)) return value;
         if (name === 'touches') {
-          return void this.fail('E1', name, "touches must be none or calendar. We don't list changes to Torah texts or to halachic rulings.");
+          return void this.fail('E1', name, "touches must be none, calendar or lesson. We don't list changes to Torah texts or to halachic rulings.");
         }
         return wrong(`must be one of ${field.values.join(', ')}.`);
       }
@@ -224,6 +224,11 @@ export function parseTask(source: string, path: string): ParseResult<TaskEntry> 
   if (isCalendar && !(calendar['opinion'] && calendar['source'] && calendar['test'])) {
     reader.fail('E2', 'calendar', 'A calendar or zmanim task needs calendar.opinion, calendar.source and calendar.test.');
   }
+  const lesson = group(v['lesson']);
+  const isLesson = v['touches'] === 'lesson';
+  if (isLesson && !(lesson['permission'] && lesson['check'] && lesson['approver'])) {
+    reader.fail('E3', 'lesson', 'The summary of a lesson needs lesson.permission, lesson.check and lesson.approver.');
+  }
 
   const usable = !['issue', 'kind', 'expected_quote', 'touches', 'unrelated_prs'].some((field) => parsed.bad.has(field));
   const entry: TaskEntry = {
@@ -235,8 +240,9 @@ export function parseTask(source: string, path: string): ParseResult<TaskEntry> 
     summary: both(v['summary']),
     expected_quote: text(v['expected_quote']),
     size: (v['size'] as TaskEntry['size'] | undefined) ?? 'small',
-    touches: isCalendar ? 'calendar' : 'none',
+    touches: isCalendar ? 'calendar' : isLesson ? 'lesson' : 'none',
     ...(isCalendar ? { calendar: { opinion: text(calendar['opinion']), source: text(calendar['source']), test: text(calendar['test']) } } : {}),
+    ...(isLesson ? { lesson: { permission: text(lesson['permission']), check: text(lesson['check']), approver: text(lesson['approver']) } } : {}),
     needs: (v['needs'] as string[] | undefined) ?? [],
     unrelated_prs: (v['unrelated_prs'] as number[] | undefined) ?? [],
   };

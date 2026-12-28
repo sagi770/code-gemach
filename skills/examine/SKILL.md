@@ -106,7 +106,8 @@ Its first line names the commit that the PR is at now, COMMIT below. Your verdic
 - **The right result.** Does `expected_quote` really say what it is?
 - **A feature.** Does a maintainer want it, or did they only write something?
 - **The texts.** Do `title` and `summary` say what the issue says, in both languages? Read the Hebrew like someone who doesn't know the project, and suggest something better where it's needed.
-- **The other fields.** Are `section`, `size`, `needs`, `touches` and the `calendar` fields true?
+- **The other fields.** Are `section`, `size`, `needs`, `touches` and the `calendar` or `lesson` fields true?
+- **A lesson.** Who agreed to publish it, and is that written somewhere? Read the transcript: is there anything private in it? Does the person in `lesson.approver` know that they are the one who approves?
 - **The PRs.** Is each number in `unrelated_prs` really about something else? The other way around, a merged PR that mentions the issue and didn't solve it has to be there, or the daily check hides the task.
 - **The warnings.** Look into each one. If an earlier PR was closed, read why.
 

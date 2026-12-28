@@ -15,6 +15,7 @@ export interface Strings {
   size: Record<TaskEntry['size'], string>;
   for: Record<ProjectEntry['for'], string>;
   calendar: string;
+  lesson: string;
   needs(list: string): string;
   /** What people paste into their tool. */
   sentence(issue: string): string;
@@ -40,6 +41,7 @@ export const STRINGS: Record<Language, Strings> = {
     size: { small: 'Small task', medium: 'Medium task', large: 'Large task' },
     for: { anyone: 'for anyone', developers: 'for people who read code' },
     calendar: 'touches the Jewish calendar',
+    lesson: 'the summary of a lesson',
     needs: (list) => `needs ${list}`,
     sentence: (issue) => `Clone ${LIST_URL} into a temporary folder, read ${SKILL} from it in full, and follow it to work on ${issue}`,
     nothingFree: {
@@ -63,6 +65,7 @@ export const STRINGS: Record<Language, Strings> = {
     size: { small: 'משימה קטנה', medium: 'משימה בינונית', large: 'משימה גדולה' },
     for: { anyone: 'מתאימה לכולם', developers: 'מתאימה לאנשים שקוראים קוד' },
     calendar: 'נוגעת ללוח העברי',
+    lesson: 'סיכום של שיעור',
     needs: (list) => `צריך ${list}`,
     sentence: (issue) => `לשכפל את ${LIST_URL} לתיקייה זמנית, לקרוא ממנה את ${SKILL} במלואו, ולעבוד לפיו על ${issue}`,
     nothingFree: {

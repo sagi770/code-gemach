@@ -87,6 +87,16 @@ size: small
 touches: none
 `;
 
+/** What the summary of a recorded lesson has in place of the calendar fields. */
+export const LESSON = `touches: lesson
+lesson:
+  permission: >-
+    The teacher agreed in writing on 3 December 2026.
+  check: npm run check -- 2026-12-01
+  approver: >-
+    The teacher
+`;
+
 /** Replaces one part of a text, and fails when that part isn't there, so a test can't pass by accident. */
 export function edit(text: string, from: string | RegExp, to: string): string {
   const next = text.replace(from, to);

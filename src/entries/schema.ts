@@ -56,13 +56,21 @@ export const TASK_FIELDS: Fields = {
   summary: bilingual(60, 400),
   expected_quote: { kind: 'text', required: true, min: 20, max: 300 },
   size: { kind: 'choice', required: true, values: ['small', 'medium', 'large'] },
-  touches: { kind: 'choice', required: true, values: ['none', 'calendar'] },
+  touches: { kind: 'choice', required: true, values: ['none', 'calendar', 'lesson'] },
   calendar: {
     kind: 'group',
     fields: {
       opinion: { kind: 'text', max: 500 },
       source: { kind: 'text', max: 500 },
       test: { kind: 'text', max: 500 },
+    },
+  },
+  lesson: {
+    kind: 'group',
+    fields: {
+      permission: { kind: 'text', max: 500 },
+      check: { kind: 'text', max: 500 },
+      approver: { kind: 'text', max: 500 },
     },
   },
   needs: { kind: 'texts', max: 40 },
