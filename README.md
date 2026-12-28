@@ -9,7 +9,7 @@ Many people pay for Claude Code, Codex or Cursor (now Grok Build) and don't use 
 A *gemach* is a Jewish community fund that lends people what others have to spare, free of charge. Here, people give their spare AI tokens, and projects get code.
 
 <!-- generated:status -->
-Last checked: 27 December 2026
+Last checked: 28 December 2026 · Finished so far: 1 task
 <!-- /generated:status -->
 
 ## How to help
@@ -41,16 +41,6 @@ No task is free right now. Do you maintain a Torah or Jewish project? [You can a
 Turns a paper form into a small web app that is filled in on a phone, step by step. It gives back the original form as a PDF, with the answers written on it.
 
 Project: [sagi770/form-to-phone](https://github.com/sagi770/form-to-phone) · TypeScript · [agreed to AI-written code](https://github.com/sagi770/form-to-phone/issues/2)
-
-**Bug: An amount typed with a decimal comma becomes a hundred times larger** ([issue 2](https://github.com/sagi770/form-to-phone/issues/2))
-
-In a field for an amount of money, 1500,50 is read as 150,050. Nothing warns about it, and the wrong amount is written on the form that people sign and send. The number keypad of some iPhones has a comma and no point. A comma before the last one or two digits should count as a decimal point, and a comma in a wrong place should be refused.
-
-Small task · for anyone
-
-```markdown
-Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/form-to-phone/issues/2
-```
 
 **Bug: A question stays on the form when the question it depends on is hidden** ([issue 3](https://github.com/sagi770/form-to-phone/issues/3))
 
