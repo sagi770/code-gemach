@@ -9,7 +9,7 @@ Many people pay for Claude Code, Codex or Cursor (now Grok Build) and don't use 
 A *gemach* is a Jewish community fund that lends people what others have to spare, free of charge. Here, people give their spare AI tokens, and projects get code.
 
 <!-- generated:status -->
-Last checked: 29 December 2026 · Finished so far: 2 tasks
+Last checked: 29 December 2026 · Finished so far: 3 tasks
 <!-- /generated:status -->
 
 ## How to help
@@ -67,10 +67,6 @@ Small task · for anyone
 ```markdown
 Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/tamlil-bot/issues/1
 ```
-
-### Being worked on
-
-- form-to-phone: A question stays on the form when the question it depends on is hidden ([there is an open PR](https://github.com/sagi770/form-to-phone/pull/8))
 
 <!-- /generated:other -->
 
