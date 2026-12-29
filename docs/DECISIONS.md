@@ -36,6 +36,7 @@ New decisions go at the end of the part they belong to, with their source.
 |---|---|---|
 | Does the transcript of a lesson have to be public? | No. If it isn't, the issue says how to get it. The other conditions stay, also the yes of the person who gave the lesson. | Somebody can agree to a summary, and not to having every word in public. The contributor has the transcript and runs the check, and the owner can run it again before the merge. The price is that a check on GitHub can't compare the quotes. |
 | The first library of lessons, `gemara-taanit` | Listed before the person who teaches was asked. Its entry says so. | It is Sagi's own library. The recordings and the transcripts aren't public, the library doesn't name that person, and it will be changed or removed if they ask. Every other library needs the yes first. |
+| How many tasks from Sagi's own projects? | One from each project at a time. When it is finished, another one can be added. | Too many of the tasks on the list were his own. The tasks that were taken off stay open in their projects. |
 
 ## Other ways that were considered
 
