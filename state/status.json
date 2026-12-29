@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28T23:52:12.036Z",
+  "checked": "2026-12-29T11:20:48.128Z",
   "projects": {
     "sagi770/form-to-phone": {
       "id": 1477123872,
@@ -12,52 +12,21 @@
     "sagi770/tamlil-bot": {
       "id": 1467504388,
       "language": "TypeScript"
-    },
-    "sagi770/tifzoret": {
-      "id": 1336989017,
-      "language": "HTML"
     }
   },
   "tasks": {
     "sagi770/form-to-phone#3": {
-      "state": "available",
-      "checked": "2026-12-28T23:52:12.036Z"
-    },
-    "sagi770/form-to-phone#5": {
-      "state": "available",
-      "checked": "2026-12-28T23:52:12.036Z"
+      "state": "in review",
+      "link": "https://github.com/sagi770/form-to-phone/pull/8",
+      "checked": "2026-12-29T11:20:48.128Z"
     },
     "sagi770/gemara-taanit#1": {
       "state": "available",
-      "checked": "2026-12-28T23:52:12.036Z"
+      "checked": "2026-12-29T11:20:48.128Z"
     },
     "sagi770/tamlil-bot#1": {
       "state": "available",
-      "checked": "2026-12-28T23:52:12.036Z"
-    },
-    "sagi770/tamlil-bot#2": {
-      "state": "available",
-      "checked": "2026-12-28T23:52:12.036Z"
-    },
-    "sagi770/tamlil-bot#3": {
-      "state": "available",
-      "checked": "2026-12-28T23:52:12.036Z"
-    },
-    "sagi770/tamlil-bot#4": {
-      "state": "available",
-      "checked": "2026-12-28T23:52:12.036Z"
-    },
-    "sagi770/tifzoret#1": {
-      "state": "available",
-      "checked": "2026-12-28T23:52:12.036Z"
-    },
-    "sagi770/tifzoret#2": {
-      "state": "available",
-      "checked": "2026-12-28T23:52:12.036Z"
-    },
-    "sagi770/tifzoret#3": {
-      "state": "available",
-      "checked": "2026-12-28T23:52:12.036Z"
+      "checked": "2026-12-29T11:20:48.128Z"
     }
   }
 }
