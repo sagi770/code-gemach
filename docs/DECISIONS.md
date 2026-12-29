@@ -28,7 +28,14 @@ New decisions go at the end of the part they belong to, with their source.
 
 | Question | Decision | Why |
 |---|---|---|
-| Summaries of recorded lessons | Allowed, when the person who gave the lesson agreed to publish it, the transcript is public, a check compares the quotes with it, and somebody who knows the lesson approves every summary. | A summary repeats what somebody else said, and the transcript shows whether it does. The danger that is left is a conclusion without its condition, and no check finds that: in a private library of 69 lessons, 45 of 639 lines with conclusions had to be corrected after they were compared with the transcripts, most of them for that reason or because it did not say whose opinion it was. So a person who knows the lesson reads each one. |
+| Summaries of recorded lessons | Allowed, when the person who gave the lesson agreed to publish it, the transcript is public, a check compares the quotes with it, and somebody who knows the lesson approves every summary. (Changed on 29 December 2026, see below.) | A summary repeats what somebody else said, and the transcript shows whether it does. The danger that is left is a conclusion without its condition, and no check finds that: in a private library of 69 lessons, 45 of 639 lines with conclusions had to be corrected after they were compared with the transcripts, most of them for that reason or because it did not say whose opinion it was. So a person who knows the lesson reads each one. |
+
+## Made by Sagi, 29 December 2026
+
+| Question | Decision | Why |
+|---|---|---|
+| Does the transcript of a lesson have to be public? | No. If it isn't, the issue says how to get it. The other conditions stay, also the yes of the person who gave the lesson. | Somebody can agree to a summary, and not to having every word in public. The contributor has the transcript and runs the check, and the owner can run it again before the merge. The price is that a check on GitHub can't compare the quotes. |
+| The first library of lessons, `gemara-taanit` | Listed before the person who teaches was asked. Its entry says so. | It is Sagi's own library. The recordings and the transcripts aren't public, the library doesn't name that person, and it will be changed or removed if they ask. Every other library needs the yes first. |
 
 ## Other ways that were considered
 
