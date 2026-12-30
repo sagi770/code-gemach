@@ -42,6 +42,8 @@ Written with {tool} ({model}). {The contributor's words were translated from Heb
 - A box that says something about the person ("I understand this code", "I tested it") is theirs to answer, truthfully. Ask them about each one when you show the text. If you did it and the person didn't, write that next to the box. If the project requires a yes and the honest answer is no, there is no PR.
 - If the project wants a signed agreement (CLA) or a sign-off line in the commits, explain what it means. The person signs it, not you.
 
+**When the work comes from something that isn't public,** such as a closed transcript, join your commits into one first: `git reset --soft upstream/BASE && git commit`. GitHub keeps every version that was pushed, also words that you took out after the review.
+
 **4. Show it, all in one message:** the title, the whole text with a translation, the commit messages, the name and address in them, and where it goes: from LOGIN/FORK to OWNER/REPO, into BASE. Wait for a yes. If it comes on a later day, do point 1 again before you send anything.
 
 **5. Send it,** after another look into `.git`.
