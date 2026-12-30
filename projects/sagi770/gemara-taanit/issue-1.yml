@@ -11,12 +11,12 @@ summary:
     what was said in it. Write one file in Hebrew by the guide of the project: the
     question, how the lesson unfolded, who asked and who answered, the sources and the
     conclusions, each with its time. A check compares the quotes with the transcript. The
-    transcript is not public: ask for it in the issue.
+    transcript is not public: the issue says how to get it.
   he: >-
     השיעור הוקלט ותומלל, ואין לו סיכום, אז אי אפשר למצוא מה נאמר בו. צריך לכתוב קובץ אחד
     בעברית לפי המדריך של הפרויקט: השאלה, מהלך השיעור, מי שאל ומי ענה, המקורות והמסקנות,
-    עם הדקה של כל דבר. בדיקה אוטומטית משווה את הציטוטים לתמלול. התמלול לא ציבורי, ומבקשים
-    אותו במשימה.
+    עם הדקה של כל דבר. בדיקה אוטומטית משווה את הציטוטים לתמלול. התמלול לא ציבורי, ובמשימה
+    כתוב איך מקבלים אותו.
 expected_quote: >-
   קובץ אחד חדש בעברית, content/lessons/2025-10-15.md, שעובר את הבדיקה ואומר רק מה שנאמר
   בשיעור. ליד כל דבר כתוב הזמן שלו בהקלטה, ובכל מסקנה נשארו כל התנאים שלה.
@@ -29,4 +29,4 @@ lesson:
   check: npm run check -- 2025-10-15
   approver: >-
     שגיא טויל, שמנהל את הספרייה
-needs: [עברית (Hebrew), "התמלול: מבקשים אותו במשימה"]
+needs: [עברית (Hebrew), "התמלול: כתוב במשימה איך מקבלים"]
