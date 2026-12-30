@@ -62,6 +62,15 @@ it('turns one answer into facts', async () => {
   expect(facts.issue?.comments[0]).toMatchObject({ id: 1, author: null });
 });
 
+it('knows the issue that it is under', async () => {
+  const parent = async (over: object) => (await fetchTask(answers(repository(issue(over))), 'sample-org/board', 7)).issue?.parent;
+  const url = 'https://github.com/Sample-Org/board/issues/3';
+  expect(await parent({ parent: { url, state: 'OPEN' } })).toEqual({ url, isOpen: true });
+  expect(await parent({ parent: { url, state: 'CLOSED' } })).toEqual({ url, isOpen: false });
+  expect(await parent({ parent: null })).toBeNull();
+  expect(await parent({})).toBeNull();
+});
+
 it('puts both ways of finding PRs together, and only from the same project', async () => {
   const facts = await fetchTask(answers(repository(issue())), 'sample-org/board', 7);
   expect(facts.issue?.pullRequests.map((p) => [p.number, p.relation, p.state])).toEqual([

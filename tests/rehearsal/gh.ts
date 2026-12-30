@@ -32,7 +32,7 @@ const lower = (state: string): string => state.toLowerCase();
 
 function print(value: unknown): void {
   const filter = option('-q', '--jq');
-  if (filter) process.stdout.write(execFileSync('jq', ['-r', filter], { input: JSON.stringify(value), encoding: 'utf8' }));
+  if (filter) process.stdout.write(execFileSync('jq', ['-rc', filter], { input: JSON.stringify(value), encoding: 'utf8' }));
   else console.log(typeof value === 'string' ? value : JSON.stringify(value, null, 2));
 }
 
@@ -75,8 +75,9 @@ function api(path: string): unknown {
     const query = String(data['query'] ?? '');
     const target = [String(data['owner']), String(data['name']), Number(data['number'])] as const;
     if (/^\s*query Task\b/m.test(query)) return { data: github.taskAnswer(...target) };
+    if (/^\s*query Tasks\b/m.test(query)) return { data: github.tasksAnswer(...target) };
     if (/^\s*query PullRequest\b/m.test(query)) return { data: github.pullRequestAnswer(...target) };
-    throw new Error("In this rehearsal only the skill's two GraphQL queries work.");
+    throw new Error("In this rehearsal only the skill's three GraphQL queries work.");
   }
   const url = new URL(path.replace(/^\/+/, ''), 'https://api.github.com/');
   const [kind, owner = '', name = '', part, id, more, ...deeper] = decodeURIComponent(url.pathname).slice(1).split('/');
@@ -97,6 +98,7 @@ function api(path: string): unknown {
   }
   if (part === 'issues' && !id) return method === 'POST' ? restIssue(repo, github.openIssue(repo, String(data['title']), String(data['body'])), Object.values(r.issues).at(-1) as Issue) : all(r.issues).map(([x, i]) => restIssue(repo, Number(x), i));
   if (part === 'issues' && more === 'comments') return method === 'POST' ? restComment(repo, n, github.addComment(repo, n, String(data['body']))) : github.commentsOf(repo, n).map((c) => restComment(repo, n, c));
+  if (part === 'issues' && more === 'sub_issues') return github.under(repo, n).map((x) => restIssue(repo, x, github.issue(repo, x)));
   if (part === 'issues' && !more) return restIssue(repo, n, github.isPull(repo, n) ? github.pull(repo, n) : github.issue(repo, n));
   if (part === 'pulls' && !id) {
     if (method === 'GET') return all(r.pulls).map(([x, p]) => restPull(repo, Number(x), p));

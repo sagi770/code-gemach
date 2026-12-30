@@ -68,6 +68,8 @@ export interface IssueFacts {
   pullRequests: PullRequestFacts[];
   /** Oldest first. */
   comments: CommentFacts[];
+  /** The issue that this one is a sub-issue of. */
+  parent: { url: string; isOpen: boolean } | null;
 }
 
 export interface TaskFacts {
@@ -98,6 +100,7 @@ interface RawIssue {
   url: string; state: string; stateReason: string | null; locked: boolean; title: string; body: string | null; createdAt: string; closedAt: string | null;
   author: RawPerson | null; authorAssociation: string; assignees: { nodes: RawPerson[] }; labels: { nodes: { name: string }[] };
   closedByPullRequestsReferences: { nodes: RawPullRequest[] }; timelineItems: { nodes: RawTimelineItem[] }; comments: RawComments;
+  parent?: { url: string; state: string } | null;
 }
 interface RawRepository {
   databaseId: number; nameWithOwner: string; isPrivate: boolean; isArchived: boolean; isDisabled: boolean; hasIssuesEnabled: boolean; pushedAt: string | null;
@@ -199,6 +202,7 @@ export async function fetchTask(gh: GitHub, repo: string, number: number): Promi
       url: i.url, isOpen: i.state === 'OPEN', stateReason: i.stateReason, locked: i.locked, title: i.title, body: i.body ?? '', createdAt: i.createdAt, closedAt: i.closedAt,
       author: person(i.author), association: association(i), assignees: i.assignees.nodes.flatMap((a) => a.login ?? []), assignedAt: assignments(i),
       labels: i.labels.nodes.map((l) => l.name), pullRequests: pullRequests(i, r.nameWithOwner),
+      parent: i.parent ? { url: i.parent.url, isOpen: i.parent.state === 'OPEN' } : null,
       comments: all.map((c) => ({
         id: c.databaseId, url: c.url, createdAt: c.createdAt, editedAt: c.lastEditedAt, author: person(c.author), association: association(c), body: c.body ?? '',
       })),

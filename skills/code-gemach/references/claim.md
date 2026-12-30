@@ -24,7 +24,7 @@ Stop also when the issue is closed or locked, when a PR for it was already merge
 gh pr list --repo OWNER/REPO --state merged --limit 100 --json mergedBy --jq '[.[].mergedBy.login] | unique'
 ```
 
-**The project's limit.** `max_active` in `project.yml` says how many of its tasks may be in work at once. If it isn't there, the limit is 2. With 0 the project takes a break, so stop. Look at the project's other tasks on the list, one query for each `issue-*.yml` next to this one:
+**The project's limit.** `max_active` in `project.yml` says how many of its tasks may be in work at once. If it isn't there, the limit is 2. With 0 the project takes a break, so stop. If `project.yml` has `parent_issue`, one question shows all its tasks ([next-task.md](next-task.md)). Otherwise look at the project's other tasks on the list, one query for each `issue-*.yml` next to this one:
 
 ```bash
 gh api graphql -F query=@references/task.graphql -f owner=OWNER -f name=REPO -F number=OTHER --jq '.data.repository.issue | {state, assigned: [.assignees.nodes[].login], openPrs: ([.closedByPullRequestsReferences.nodes[], (.timelineItems.nodes[].source // empty)] | map(select(.state == "OPEN").url) | unique), claims: [.comments.nodes[] | select(.body | contains("code-gemach:")) | {login: .author.login, createdAt, body}]}'
@@ -74,7 +74,7 @@ After the yes, write the text to `claim.md` in the task's folder, post it, and k
 gh api repos/OWNER/REPO/issues/NUMBER/comments -F body=@claim.md --jq '.id, .html_url'
 ```
 
-**First come, first served.** Wait ten seconds and run `task.graphql` again. If someone else's live claim was written before this one, theirs holds. Release this one with the words for that case, and stop.
+**First come, first served.** Wait ten seconds and run `task.graphql` again. If someone else's live claim was written before this one, theirs holds. Release this one with the words for that case, and stop. If the project has `parent_issue`, offer the next free task under it ([next-task.md](next-task.md)).
 
 ### `assign-first`
 

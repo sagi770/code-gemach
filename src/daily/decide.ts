@@ -1,5 +1,6 @@
 import { checkConsentScope } from '../checks/consent.js';
 import { checkReady, LOCKED, maintainerComments, relevantPullRequests } from '../checks/issue.js';
+import { checkUnderParent } from '../checks/parent.js';
 import { hasClaimed, liveClaim, workingAssignees } from '../claims.js';
 import { DAY, HOUR, LIMITS, LIST_OWNER, LIST_URL } from '../constants.js';
 import type { LoadedProject, LoadedTask } from '../entries/types.js';
@@ -70,7 +71,7 @@ function taskProblems({ task, project, facts: { issue, isPullRequest, movedTo } 
   }
   return [
     ...(issue.locked ? [{ key: 'D2', text: LOCKED }] : []),
-    ...[...checkReady(task, issue), ...checkConsentScope(project, issue, {})].map((f) => ({ key: f.check, text: f.message })),
+    ...[...checkReady(task, issue), ...checkConsentScope(project, issue, {}), ...checkUnderParent(project, issue, {})].map((f) => ({ key: f.check, text: f.message })),
   ];
 }
 

@@ -183,9 +183,15 @@ export function parseProject(source: string, path: string): ParseResult<ProjectE
   if (v['claim'] !== 'command' && v['claim_command']) {
     reader.fail('A3', 'claim_command', `${path}: claim_command only works together with claim: command.`);
   }
+  const parent = ISSUE.exec(text(v['parent_issue']));
+  if (v['parent_issue'] !== undefined && !parent) {
+    reader.fail('A3', 'parent_issue', `${path}: parent_issue should be the full link, for example https://github.com/owner/name/issues/231.`);
+  } else if (parent && parent[1] !== v['repo']) {
+    reader.fail('A3', 'parent_issue', `${path}: parent_issue should be an issue of ${text(v['repo'])} itself.`);
+  }
   if (ai['disclosure'] === 'pr-and-commits' && !ai['commit_trailer']) reader.fail('A3', 'ai.commit_trailer', `${path}: ai.commit_trailer is missing.`);
 
-  const usable = !['repo', 'consent'].some((field) => parsed.bad.has(field));
+  const usable = !['repo', 'consent', 'parent_issue'].some((field) => parsed.bad.has(field));
   const entry: ProjectEntry = {
     repo: text(v['repo']),
     section: v['section'] === 'torah' ? 'torah' : 'other',
@@ -199,6 +205,7 @@ export function parseProject(source: string, path: string): ParseResult<ProjectE
     ...(v['claim_command'] ? { claim_command: text(v['claim_command']) } : {}),
     for: (v['for'] as ProjectEntry['for'] | undefined) ?? 'anyone',
     max_active: (v['max_active'] as number | undefined) ?? LIMITS.maxActiveDefault,
+    ...(v['parent_issue'] ? { parent_issue: text(v['parent_issue']).replace(/\/$/, '') } : {}),
     ai: {
       disclosure: (ai['disclosure'] as ProjectEntry['ai']['disclosure'] | undefined) ?? 'pr',
       ...(ai['commit_trailer'] ? { commit_trailer: text(ai['commit_trailer']) } : {}),

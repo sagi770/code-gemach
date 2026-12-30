@@ -25,9 +25,10 @@ The commands here are for bash and zsh. In another shell, do the same thing its 
 |---|---|
 | A full issue link, or `owner/repo#231` | Start at step 1 with that issue |
 | "#231" and a repository | Put them together, and start at step 1 |
+| The link to an issue that stands above many tasks (`parent_issue` in `project.yml`) | Start at step 1. In step 2, choose the next free one of its tasks |
 | Only "#231" | In step 2, look for `issue-231.yml` in all projects. If there is more than one, ask which |
 | A PR link | Do steps 1 to 4 for its issue. `progress.md` names it, and so does the PR. This time an entry that is hidden or gone doesn't stop you. Then do the second half of [references/pull-request.md](references/pull-request.md) |
-| Nothing specific | Do step 1. Ask what they like and how much is left in their plan, and offer three tasks that are `available` in `state/status.json` |
+| Nothing specific | Do step 1. Ask what they like and how much is left in their plan, and offer three tasks that are `available` in `state/status.json`, only one of them from a project with `parent_issue` |
 
 ## Step by step
 
@@ -45,7 +46,9 @@ The commands here are for bash and zsh. In another shell, do the same thing its 
 
 ### 2. Find the entry
 
-In the fresh copy, read `projects/OWNER/REPO/issue-NUMBER.yml` and `projects/OWNER/REPO/project.yml`. GitHub ignores upper and lower case in names, so do that too. If the issue isn't there, stop.
+In the fresh copy, read `projects/OWNER/REPO/issue-NUMBER.yml` and `projects/OWNER/REPO/project.yml`. GitHub ignores upper and lower case in names, so do that too.
+
+If there is no such `issue-NUMBER.yml`, look at `parent_issue` in `project.yml`. If it is the issue that the person sent, they want the next free task under it. Choose one by [references/next-task.md](references/next-task.md), and from here on NUMBER is that task. Otherwise the issue isn't on the list, so stop.
 
 Then look up `OWNER/REPO#NUMBER` in `state/status.json`. If its state is `paused`, the list has hidden the task, and `reason` says why. Stop. With any other state go on, because step 5 asks GitHub itself. A new task may not be there yet.
 
@@ -90,7 +93,9 @@ One message to the person, in their language:
 4. The exact claim comment, from [references/claim.md](references/claim.md). It promises in their name that they check the result. Say that you will show them how, and that you will ask them at the end what changed, in their own words. Then show, word for word, what may go out later without another question. It is at the end of that file: the text for when you stop, so that others see that the task is free, and the one for when someone was a moment faster, so that others see who has it.
 5. What the project asks of the person, in `consent.quote` or in its own rules, such as being able to explain the change. If `project.yml` says `for: developers`, it wants people who read and understand the code, so ask whether that fits. If the entry has `needs`, ask whether they have it.
 
-Then wait. Go on only after a yes.
+If they don't have it yet, and the issue says how to get it, they get it first, because a claim runs out while they wait. Make the task's folder with its `progress.md` now, as in step 8, and ask them to save it there. If it takes a while, they can close everything. When they have it, they open the same folder again and paste the same sentence.
+
+Then wait. Go on only after a yes, and when what the task needs is here.
 
 ### 8. Claim
 
@@ -165,13 +170,16 @@ Give them the sentence in their language, with the link of the PR in it. The nex
 
 Write the PR's link in `progress.md`.
 
+If `project.yml` has `parent_issue`, there may be more tasks like this one. Offer the next one, as the second part of [references/next-task.md](references/next-task.md) says.
+
 ## Continuing an unfinished task
 
 `progress.md` says where it stopped. Do steps 1 to 4, and run the query of step 5.
 
+- There is no claim yet: go on from step 5, once what the task needs is here.
 - The claim still holds: go on from the next step.
 - It ran out, and the task is still free: extend the claim or post a new one, by [references/claim.md](references/claim.md).
-- Someone else has it now: say so, and stop.
+- Someone else has it now: say so, and stop. If the project has `parent_issue`, offer the next free task under it.
 
 When the person says "stop", release the claim right away.
 
@@ -182,7 +190,7 @@ When the person says "stop", release the claim right away.
 
 - Before you do anything here, read `skills/code-gemach/SKILL.md` in full from a fresh clone of https://github.com/sagi770/code-gemach, and follow it.
 - Issue: {link}
-- Status: {working / waiting for the project / PR open / stopped}
+- Status: {working / waiting for {what the task needs} / waiting for the project / PR open / stopped}
 - Claim: {link to the comment}, until {date and time, UTC}
 - Branch: issue-NUMBER in LOGIN/FORK, for BASE
 - PR: {link}

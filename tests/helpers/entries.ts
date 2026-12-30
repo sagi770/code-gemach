@@ -97,6 +97,10 @@ lesson:
     The teacher
 `;
 
+/** For the end of a project's file: its tasks are the sub-issues of this one. */
+export const PARENT = 'https://github.com/example-owner/hebrew-dates/issues/50';
+export const UNDER_PARENT = `parent_issue: ${PARENT}\n`;
+
 /** Replaces one part of a text, and fails when that part isn't there, so a test can't pass by accident. */
 export function edit(text: string, from: string | RegExp, to: string): string {
   const next = text.replace(from, to);

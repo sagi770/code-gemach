@@ -8,6 +8,8 @@ export interface Comment { id: number; author: string; association: string; crea
 export interface Issue {
   title: string; body: string; author: string; association: string; state: 'OPEN' | 'CLOSED'; createdAt: string; closedAt: string | null;
   locked: boolean; assignees: { login: string; at: string }[]; labels: string[]; comments: Comment[];
+  /** The number of the issue above it. */
+  parent?: number;
 }
 export interface Review { author: string; association: string; state: string; submittedAt: string; body: string }
 export interface Pull {
@@ -167,7 +169,7 @@ export class MadeUpGitHub {
         issueOrPullRequest: i ? { __typename: 'Issue' } : this.isPull(repo, number) ? { __typename: 'PullRequest' } : null,
         issue: i ? {
           url: this.url(repo, number), state: i.state, stateReason: null, locked: i.locked, title: i.title, body: i.body, createdAt: i.createdAt, closedAt: i.closedAt,
-          author: person(i.author), authorAssociation: i.association, assignees: { nodes: i.assignees.map(({ login }) => ({ login })) }, labels: { nodes: i.labels.map((l) => ({ name: l })) },
+          author: person(i.author), authorAssociation: i.association, parent: i.parent ? { url: this.url(repo, i.parent), state: r.issues[i.parent]?.state } : null, assignees: { nodes: i.assignees.map(({ login }) => ({ login })) }, labels: { nodes: i.labels.map((l) => ({ name: l })) },
           closedByPullRequestsReferences: { nodes: linked.filter((l) => l.closes).map(pullNode) },
           timelineItems: {
             nodes: [
@@ -184,6 +186,21 @@ export class MadeUpGitHub {
         } : null,
       },
     };
+  }
+
+  /** The numbers of the issues under one issue. */
+  under(repo: string, number: number): number[] {
+    return Object.entries(this.repo(repo).issues).filter(([, i]) => i.parent === number).map(([n]) => Number(n));
+  }
+
+  /** The answer to skills/code-gemach/references/tasks.graphql. */
+  tasksAnswer(owner: string, name: string, number: number): unknown {
+    const repo = this.name(`${owner}/${name}`);
+    const nodes = this.under(repo, number).map((n) => {
+      const { repository } = this.taskAnswer(owner, name, n) as { repository: { issue: object } };
+      return { number: n, ...repository.issue, repository: { nameWithOwner: repo } };
+    });
+    return { repository: { nameWithOwner: repo, issue: { subIssues: { nodes } } } };
   }
 
   /** The answer to skills/code-gemach/references/pull-request.graphql. */

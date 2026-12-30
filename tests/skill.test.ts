@@ -52,6 +52,10 @@ it('a request to be assigned is not a claim', () => {
   for (const body of requests) expect(liveClaim(issueFacts({ comments: [at(24, body)] }), on(WRITTEN))).toBeNull();
 });
 
+it('its question about a whole project reaches every task that the list allows under one issue', () => {
+  expect(read('references/tasks.graphql')).toContain(`subIssues(first: ${LIMITS.tasksUnderParent})`);
+});
+
 it('the numbers in its text are the numbers in the code', () => {
   expect(CLAIM).toContain(`The claim lasts ${LIMITS.claimDays} days`);
   expect(CLAIM).toContain(`more than ${LIMITS.claimDays} days after the comment was written, or ${LIMITS.extendedClaimDays} days with \`extended=1\``);

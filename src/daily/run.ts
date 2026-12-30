@@ -1,13 +1,14 @@
 import { checkConsent } from '../checks/consent.js';
 import { relevantPullRequests } from '../checks/issue.js';
+import { checkParentIsOpen } from '../checks/parent.js';
 import { checkProject, isUnwanted } from '../checks/project.js';
 import { DAY, PROJECTS } from '../constants.js';
 import { type Entries, setBrokenAside } from '../entries/repository.js';
 import { type LoadedProject, type LoadedTask, type ProjectEntry, taskKey } from '../entries/types.js';
 import type { Finding } from '../findings.js';
-import { type GitHub, GitHubUnavailable } from '../github/client.js';
+import { aFewAtATime, type GitHub, GitHubUnavailable } from '../github/client.js';
 import { type ConsentFacts, fetchConsent } from '../github/consent.js';
-import { fetchLicense, fetchPullRequest, fetchTask, type LastWords, type LicenseFile, type RepoFacts, type TaskFacts } from '../github/facts.js';
+import { fetchLicense, fetchPullRequest, fetchTask, type IssueFacts, type LastWords, type LicenseFile, type RepoFacts, type TaskFacts } from '../github/facts.js';
 import type { FinishedTask, Status, TaskStatus } from '../state.js';
 import { formatDate } from '../text/dates.js';
 import { type Decision, decideTask, type Problem } from './decide.js';
@@ -54,6 +55,7 @@ const REASONS: Record<string, string> = {
   C1: "The project's agreement isn't where it was any more.",
   C2: "The project's agreement isn't where it was any more.",
   C3: 'The person who agreed to be listed is not shown as a maintainer any more.',
+  D10: "The issue above all the project's tasks is closed.",
 };
 const reasonFor = ({ key }: Problem): string => REASONS[key] ?? 'The project has a problem that Sagi has to solve.';
 
@@ -99,10 +101,10 @@ export async function runDaily(
   async function checkOne(project: LoadedProject, tasks: LoadedTask[]): Promise<void> {
     const { repo } = project.entry;
     const old = before.projects[repo];
-    const answers = await Promise.all(tasks.map(async (task) => ({ task, facts: await ask(source.task(repo, task.entry.number)) })));
+    const answers = await aFewAtATime(tasks, async (task) => ({ task, facts: await ask(source.task(repo, task.entry.number)) }));
     const known = answers.find((a) => a.facts?.repo)?.facts ?? answers.find((a) => a.facts)?.facts;
     const isAnother = !!known?.repo && typeof old?.id === 'number' && old.id !== known.repo.id;
-    const problems = known && (isAnother ? [{ key: 'id', text: `${repo} is a different repository now, with the same name.` }] : await projectProblems(project, known.repo));
+    const problems = known && (isAnother ? [{ key: 'id', text: `${repo} is a different repository now, with the same name.` }] : await projectProblems(project, known.repo, answers.map((a) => a.facts?.issue)));
 
     if (!known || !problems) {
       if (old) result.status.projects[repo] = old;
@@ -135,13 +137,13 @@ export async function runDaily(
     if (active >= project.entry.max_active) for (const status of free) status.state = 'waiting';
   }
 
-  /** Checks B and C again. */
-  async function projectProblems(project: LoadedProject, facts: RepoFacts | null): Promise<Problem[] | undefined> {
+  /** Checks B and C again, and the part of D10 that all the tasks share. */
+  async function projectProblems(project: LoadedProject, facts: RepoFacts | null, issues: (IssueFacts | null | undefined)[]): Promise<Problem[] | undefined> {
     const { repo } = project.entry;
     if (!facts || isUnwanted(repo, doNotList)) return checkProject(project, facts, undefined, doNotList, now).map((f) => ({ key: f.check, text: f.message }));
     const [license, consent] = await Promise.all([ask(source.license(repo)), ask(source.consent(project.entry, facts))]);
     if (license === undefined || consent === undefined) return undefined;
-    return [...checkProject(project, facts, license, doNotList, now), ...checkConsent(project, facts, consent)]
+    return [...checkProject(project, facts, license, doNotList, now), ...checkConsent(project, facts, consent), ...checkParentIsOpen(project, issues)]
       .filter((f) => f.severity === 'error')
       .map((f) => ({ key: f.check, text: f.check === 'A4' ? `${repo} is now called ${facts.name}. Rename its folder, and the repo and issue fields.` : f.message }));
   }

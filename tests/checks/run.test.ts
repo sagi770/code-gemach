@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { runChecks, selectChanges, selectFolders } from '../../src/checks/run.js';
 import { readEntries } from '../../src/entries/repository.js';
 import { type GitHub, GitHubUnavailable } from '../../src/github/client.js';
-import { TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK, edit } from '../helpers/entries.js';
+import { PARENT, TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK, UNDER_PARENT, edit } from '../helpers/entries.js';
 import { BODY, daysAgo, NOW } from '../helpers/facts.js';
 
 let root: string;
@@ -75,6 +75,52 @@ it('a project without tasks is checked too', async () => {
   const gh = github();
   expect(await messages(gh)).toEqual([]);
   expect(gh.asked).toContain('the license of example-owner/hebrew-dates');
+});
+
+describe('D10: with parent_issue, the tasks are its sub-issues', () => {
+  const under = (parent: object | null) => github({ issue: { parent } });
+  beforeEach(() => {
+    write(`${TORAH_FOLDER}/project.yml`, TORAH_PROJECT + UNDER_PARENT);
+    write(`${TORAH_FOLDER}/issue-1.yml`, TORAH_TASK);
+  });
+
+  it('and nothing is said when they are, however GitHub spells the name', async () => {
+    expect(await messages(under({ url: PARENT, state: 'OPEN' }))).toEqual([]);
+    expect(await messages(under({ url: PARENT.replace('example-owner', 'Example-Owner'), state: 'OPEN' }))).toEqual([]);
+  });
+
+  it('one that is somewhere else', async () => {
+    const elsewhere = `D10 This issue isn't a sub-issue of ${PARENT}, where the project keeps its tasks. Add it there.`;
+    expect(await messages(under(null))).toEqual([elsewhere]);
+    expect(await messages(under({ url: PARENT.replace('50', '51'), state: 'OPEN' }))).toEqual([elsewhere]);
+  });
+
+  it('a closed parent is said once, whatever the number of tasks', async () => {
+    write(`${TORAH_FOLDER}/issue-2.yml`, edit(TORAH_TASK, 'issues/1\n', 'issues/2\n'));
+    expect(await messages(under({ url: PARENT, state: 'CLOSED' }))).toEqual([`D10 ${PARENT}, the issue above all its tasks, is closed.`]);
+  });
+
+  it('a project without it does not care', async () => {
+    write(`${TORAH_FOLDER}/project.yml`, TORAH_PROJECT);
+    expect(await messages(under({ url: PARENT, state: 'CLOSED' }))).toEqual([]);
+  });
+});
+
+it('a long list goes to GitHub a few tasks at a time', async () => {
+  write(`${TORAH_FOLDER}/project.yml`, TORAH_PROJECT + UNDER_PARENT);
+  for (let n = 1; n <= 12; n++) write(`${TORAH_FOLDER}/issue-${n}.yml`, TORAH_TASK.replace('issues/1\n', `issues/${n}\n`));
+  const gh = github({ issue: { parent: { url: PARENT, state: 'OPEN' } } });
+  let [open, most] = [0, 0];
+  const answer = gh.graphql;
+  gh.graphql = async (...question) => {
+    most = Math.max(most, ++open);
+    await new Promise((done) => setTimeout(done, 1));
+    open--;
+    return answer(...question);
+  };
+  expect(await messages(gh)).toEqual([]);
+  expect(gh.asked.filter((what) => what.includes(', issue '))).toHaveLength(12);
+  expect(most).toBe(5);
 });
 
 it('says once that GitHub did not answer, and what it could still check', async () => {

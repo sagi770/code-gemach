@@ -42,6 +42,7 @@ export const issueFacts = (over: Partial<IssueFacts> = {}): IssueFacts => ({
   labels: [],
   pullRequests: [],
   comments: [],
+  parent: null,
   ...over,
 });
 

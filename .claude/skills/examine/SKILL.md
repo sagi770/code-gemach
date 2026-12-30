@@ -108,6 +108,7 @@ Its first line names the commit that the PR is at now, COMMIT below. Your verdic
 - **The texts.** Do `title` and `summary` say what the issue says, in both languages? Read the Hebrew like someone who doesn't know the project, and suggest something better where it's needed.
 - **The other fields.** Are `section`, `size`, `needs`, `touches` and the `calendar` or `lesson` fields true?
 - **A lesson.** Who agreed to publish it, and is that written somewhere? If the transcript isn't public, does the issue say how to get it? Read it: is there anything private in it? Does the person in `lesson.approver` know that they are the one who approves?
+- **Many tasks under one issue** (`parent_issue`). Are they really all of one kind? Read three of them in full, and look over the rest. Does the issue above them say what they are, and that anyone can join? The README leads people there.
 - **The PRs.** Is each number in `unrelated_prs` really about something else? The other way around, a merged PR that mentions the issue and didn't solve it has to be there, or the daily check hides the task.
 - **The warnings.** Look into each one. If an earlier PR was closed, read why.
 

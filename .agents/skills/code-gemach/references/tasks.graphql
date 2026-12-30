@@ -1,0 +1,18 @@
+query Tasks($owner: String!, $name: String!, $number: Int!) {
+  repository(owner: $owner, name: $name) {
+    nameWithOwner
+    issue(number: $number) {
+      subIssues(first: 100) {
+        nodes {
+          number title state locked repository { nameWithOwner }
+          assignees(first: 10) { nodes { login } }
+          closedByPullRequestsReferences(first: 10) { nodes { url state author { login } repository { nameWithOwner } } }
+          timelineItems(last: 50, itemTypes: [CROSS_REFERENCED_EVENT]) {
+            nodes { ... on CrossReferencedEvent { source { ... on PullRequest { url state author { login } repository { nameWithOwner } } } } }
+          }
+          comments(last: 100) { nodes { createdAt lastEditedAt author { login } body } }
+        }
+      }
+    }
+  }
+}

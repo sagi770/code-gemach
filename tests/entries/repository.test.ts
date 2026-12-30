@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { readEntries } from '../../src/entries/repository.js';
 import {
-  OTHER_FOLDER, OTHER_PROJECT, OTHER_TASK, TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK, edit,
+  OTHER_FOLDER, OTHER_PROJECT, OTHER_TASK, TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK, UNDER_PARENT,
 } from '../helpers/entries.js';
 
 let root: string;
@@ -82,10 +82,32 @@ it('A6 is not reported when project.yml is there but broken', () => {
   expect(readEntries(root).findings.map((f) => f.check)).toEqual(['A2']);
 });
 
-it('A8: up to 5 tasks of one project', () => {
-  write(both);
-  for (const n of [2, 3, 4, 5, 6]) write({ [`${TORAH_FOLDER}/issue-${n}.yml`]: edit(TORAH_TASK, 'issues/1', `issues/${n}`) });
-  expect(messages()).toEqual([
-    'A8 This PR would put 6 tasks of example-owner/hebrew-dates on the list. The limit is 5, so that its maintainers can keep up.',
-  ]);
+describe('A8: how many tasks one project has', () => {
+  const upTo = (last: number) => {
+    for (let n = 1; n <= last; n++) write({ [`${TORAH_FOLDER}/issue-${n}.yml`]: TORAH_TASK.replace('issues/1\n', `issues/${n}\n`) });
+  };
+
+  it('up to 5', () => {
+    write(both);
+    upTo(6);
+    expect(messages()).toEqual([
+      'A8 This PR would put 6 tasks of example-owner/hebrew-dates on the list. The limit is 5, so that its maintainers can keep up.',
+    ]);
+  });
+
+  it('with a parent issue, as many as GitHub puts under one', () => {
+    write({ [`${TORAH_FOLDER}/project.yml`]: TORAH_PROJECT + UNDER_PARENT });
+    upTo(100);
+    expect(messages()).toEqual([]);
+    upTo(101);
+    expect(messages()).toEqual([
+      "A8 This PR would put 101 tasks of example-owner/hebrew-dates on the list. The limit is 100, because GitHub doesn't put more than that under one issue.",
+    ]);
+  });
+
+  it('is not said about a project.yml that nobody can read, because the parent issue may be in it', () => {
+    write({ [`${TORAH_FOLDER}/project.yml`]: 'repo: "x' });
+    upTo(6);
+    expect(readEntries(root).findings.map((f) => f.check)).toEqual(['A2']);
+  });
 });

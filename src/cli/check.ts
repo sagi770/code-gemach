@@ -7,7 +7,7 @@ import { parseArgs } from 'node:util';
 import { runChecks, selectChanges, selectFolders } from '../checks/run.js';
 import { LIST_REPO, PROJECTS } from '../constants.js';
 import { checkChanges, readChanges, sortChanges } from '../entries/changes.js';
-import { readEntries } from '../entries/repository.js';
+import { folderOf, readEntries } from '../entries/repository.js';
 import { type Finding, hasErrors, inOrder, report } from '../findings.js';
 import { createGitHub, findToken, type GitHub } from '../github/client.js';
 import { readDoNotList, ROOT } from '../lists.js';
@@ -30,7 +30,8 @@ export async function checkPr(dir: string, gh: () => GitHub, doNotList: string[]
   const { isEntryPr, onlyDeletes } = sortChanges(changes);
   if (!isEntryPr) return null;
   const entries = readEntries(dir);
-  const findings = checkChanges(changes, entriesOnMain(dir));
+  const libraries = entries.projects.filter((p) => p.entry.parent_issue).map((p) => folderOf(p.path));
+  const findings = checkChanges(changes, entriesOnMain(dir), libraries);
   const asked = onlyDeletes ? [] : await runChecks(gh(), entries, selectChanges(changes), doNotList, now);
   // Deleting project.yml breaks tasks that stay, also in folders that the PR doesn't add to.
   const orphans = entries.findings.filter((f) => f.check === 'A6' && !asked.includes(f));
@@ -80,7 +81,8 @@ async function listedFiles(gh: GitHub, folders: string[]): Promise<string[]> {
   return answers.flatMap((files) => (files ?? []).map((file) => file.path));
 }
 
-const folderOf = (path: string): string => path.replace(/^\.\//, '').split(/[\\/]/).filter(Boolean).slice(0, 3).join('/');
+/** What people type: with a dot in front, a slash at the end, or the other kind of slashes. */
+const folderTyped = (path: string): string => folderOf(path.replace(/^\.\//, '').split(/[\\/]/).filter(Boolean).join('/'));
 
 async function main(): Promise<number> {
   const { values, positionals } = parseArgs({
@@ -119,7 +121,7 @@ async function main(): Promise<number> {
     console.log(`✓ The structure of all entries is right: ${entries.projects.length} projects, ${entries.tasks.length} tasks. GitHub wasn't asked.`);
     return 0;
   }
-  const folders = [...new Set(positionals.map(folderOf))];
+  const folders = [...new Set(positionals.map(folderTyped))];
   const missing = folders.find((folder) => !folder.startsWith(`${PROJECTS}/`) || !existsSync(join(root, folder)));
   if (missing) throw new Error(`There is no folder ${missing}. Give the folder of a project, such as ${PROJECTS}/owner/name.`);
   const gh = github();

@@ -70,7 +70,9 @@ function section(data: ListData, name: Section, language: Language): string {
       .toSorted((a, b) => a.entry.number - b.entry.number)
       .map((task) => ({ task, status: data.status.tasks[taskKey(task.entry)] }));
     const free = tasks.filter(({ status }) => status?.state === 'available');
-    if (free.length > 0) blocks.push(projectBlock(data, project, language), ...free.map(({ task }) => taskBlock(project, task, language)));
+    // With `parent_issue` the project is one item: its first free task stands for all of them.
+    const items = project.entry.parent_issue ? free.slice(0, 1) : free;
+    if (items.length > 0) blocks.push(projectBlock(data, project, language), ...items.map(({ task }) => taskBlock(project, task, free.length - 1, language)));
     for (const { task, status } of tasks) {
       if (status?.state === 'claimed' || status?.state === 'in review') working.push(workingLine(project, task, status, language));
     }
@@ -99,8 +101,10 @@ function projectBlock(data: ListData, { entry }: LoadedProject, language: Langua
   ].join('\n\n');
 }
 
-function taskBlock(project: LoadedProject, { entry }: LoadedTask, language: Language): string {
+/** `others` is how many more tasks of the project are free. It is said only when they have no block of their own. */
+function taskBlock(project: LoadedProject, { entry }: LoadedTask, others: number, language: Language): string {
   const strings = STRINGS[language];
+  const parent = project.entry.parent_issue;
   const facts = [
     strings.size[entry.size],
     strings.for[project.entry.for],
@@ -111,8 +115,9 @@ function taskBlock(project: LoadedProject, { entry }: LoadedTask, language: Lang
     `**${strings.kind[entry.kind]}: ${escapeMarkdown(entry.title[language])}${mark(language)}** (${issueLink(entry.issue, entry.number)})`,
     shown(entry.summary[language], language),
     oneLine(facts, language),
+    ...(parent ? [strings.others(others, link(strings.allTasks, parent))] : []),
     // GitHub shows a block of this kind from right to left when it starts in Hebrew. It doesn't do that for `text`.
-    `\`\`\`markdown\n${strings.sentence(entry.issue)}\n\`\`\``,
+    `\`\`\`markdown\n${strings.sentence(parent ?? entry.issue)}\n\`\`\``,
   ].join('\n\n');
 }
 
