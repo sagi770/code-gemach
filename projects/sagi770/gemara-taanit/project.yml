@@ -15,6 +15,8 @@ consent:
 license_note:
   en: The MIT license covers the code. The lessons belong to the people who gave them.
   he: רישיון MIT חל על הקוד. השיעורים עצמם שייכים למי שלימד אותם.
+parent_issue: https://github.com/sagi770/gemara-taanit/issues/2
+max_active: 5
 notes: >-
   No npm install: npm run check and npm run source need only Node 22. The transcript is
   closed. The person gets it from the owner and puts it in content/transcripts/, where
