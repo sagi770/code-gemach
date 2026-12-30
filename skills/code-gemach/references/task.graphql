@@ -9,6 +9,7 @@ query Task($owner: String!, $name: String!, $number: Int!) {
     issue(number: $number) {
       url state stateReason locked title body createdAt closedAt
       author { __typename login } authorAssociation
+      parent { url state }
       assignees(first: 10) { nodes { login } }
       labels(first: 100) { nodes { name } }
       closedByPullRequestsReferences(first: 50, includeClosedPrs: true) {

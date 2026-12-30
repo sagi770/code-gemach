@@ -10,13 +10,13 @@ const EXPLANATION = `This issue is how the daily check reaches Sagi. Each commen
 /** An invisible space after `@` and `#`, so that a text from a project calls nobody and links to nothing. */
 const safe = (text: string): string => escapeMarkdown(text).replace(/@(?=\w)/g, '@\u200b').replace(/#(?=\d)/g, '#\u200b');
 /** A plain link would leave "mentioned this issue" in the project's own issue. This address leads to the same page and doesn't. */
-const quiet = (link: string): string => link.replace('https://github.com/', 'https://redirect.github.com/');
+const quiet = (text: string): string => text.replaceAll('https://github.com/', 'https://redirect.github.com/');
 
 export function messageText(messages: Message[]): string {
   const projects = [...new Set(messages.map((m) => m.repo))];
   const line = (m: Message): string => {
     const task = m.task && m.issue ? `[${safe(m.task)}](${quiet(m.issue)}): ` : '';
-    return `- ${task}${safe(m.text)}${m.link ? ` [See it](${quiet(m.link)})` : ''}`;
+    return `- ${task}${quiet(safe(m.text))}${m.link ? ` [See it](${quiet(m.link)})` : ''}`;
   };
   const parts = projects.map((repo) => `**${safe(repo)}**\n\n${messages.filter((m) => m.repo === repo).map(line).join('\n')}`);
   return `@${LIST_OWNER}, the daily check found something for you.\n\n${parts.join('\n\n')}\n`;

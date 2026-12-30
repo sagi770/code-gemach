@@ -11,6 +11,8 @@ export interface ProjectEntry {
   claim_command?: string;
   for: 'anyone' | 'developers';
   max_active: number;
+  /** The full link to an issue of this project that has all its tasks under it. The README shows them as one item. */
+  parent_issue?: string;
   ai: { disclosure: 'pr' | 'pr-and-commits' | 'nowhere'; commit_trailer?: string; pr_text_by: 'either' | 'contributor' };
   license_note?: Bilingual;
   notes?: string;

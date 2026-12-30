@@ -17,6 +17,10 @@ export interface Strings {
   calendar: string;
   lesson: string;
   needs(list: string): string;
+  /** The link to the issue above all the tasks of a project. */
+  allTasks: string;
+  /** After the one task that stands for all the tasks of a project: how many others are free. */
+  others(count: number, all: string): string;
   /** What people paste into their tool. */
   sentence(issue: string): string;
   nothingFree: Record<Section, string>;
@@ -43,6 +47,11 @@ export const STRINGS: Record<Language, Strings> = {
     calendar: 'touches the Jewish calendar',
     lesson: 'the summary of a lesson',
     needs: (list) => `needs ${list}`,
+    allTasks: 'all of them',
+    others: (n, all) =>
+      n === 0
+        ? `This is the only one that is free now (${all}).`
+        : `There ${n === 1 ? 'is 1 more task' : `are ${n} more tasks`} like this one (${all}). Your tool takes the next free one, and at the end it asks whether you want to do another.`,
     sentence: (issue) => `Clone ${LIST_URL} into a temporary folder, read ${SKILL} from it in full, and follow it to work on ${issue}`,
     nothingFree: {
       torah: `No task is free right now. Do you maintain a Torah or Jewish project? [You can add it here](${FORM_URL}).`,
@@ -67,6 +76,11 @@ export const STRINGS: Record<Language, Strings> = {
     calendar: 'נוגעת ללוח העברי',
     lesson: 'סיכום של שיעור',
     needs: (list) => `צריך ${list}`,
+    allTasks: 'כל המשימות',
+    others: (n, all) =>
+      n === 0
+        ? `זו המשימה היחידה שפנויה עכשיו (${all}).`
+        : `יש עוד ${n === 1 ? 'משימה אחת כזאת' : `${n} משימות כאלה`} (${all}). הכלי לוקח את הבאה שפנויה, ובסוף הוא שואל אם לעשות עוד אחת.`,
     sentence: (issue) => `לשכפל את ${LIST_URL} לתיקייה זמנית, לקרוא ממנה את ${SKILL} במלואו, ולעבוד לפיו על ${issue}`,
     nothingFree: {
       torah: `כרגע אין כאן משימה פנויה. אם יש לך פרויקט תורני או יהודי, [אפשר להוסיף אותו כאן](${FORM_URL}).`,

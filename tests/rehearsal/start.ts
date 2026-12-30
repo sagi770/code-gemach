@@ -15,6 +15,7 @@ const USAGE = `Tries the contributor's skill on a made-up GitHub, so that no rea
 
   npm run rehearse                      the task is free
   npm run rehearse -- claimed           someone else is working on it
+  npm run rehearse -- library           all the tasks are under one issue, and someone has the first one
   npm run rehearse -- taken             there is an open PR that only mentions the issue
   npm run rehearse -- wait              a maintainer asked to wait
   npm run rehearse -- race              someone claims it a moment before you
@@ -61,8 +62,47 @@ A new function next to \`parseHebrewDate\`:
 
 Reading back the text that the function wrote has to give the same date, for every day of a year. No new dependencies, please.`;
 
+const PARENT = `Every task in the list below is a separate one: one issue, one PR. Take any of them that nobody is working on.`;
+export const PARENT_LINK = `https://github.com/${TORAH}/issues/4`;
+
 /** The small project here reads only Hebrew letters, so its entry says no more than that. */
 const PROJECT = edit(edit(TORAH_PROJECT, ' (Hebrew letters, English\n    spelling, Rosh Chodesh)', ''), ' (באותיות עבריות, בתעתיק\n    לאנגלית, ראש חודש)', '');
+
+const TWO_NAMES = `Some months are written in two ways: מרחשוון is also חשוון, and מנחם אב is also אב. The library knows only the short names, so the long ones come out wrong.
+
+### Steps
+
+\`\`\`js
+parseHebrewDate('ז׳ מרחשוון');
+// null
+
+parseHebrewDate('ט׳ מנחם אב');
+// { day: 9, month: 'אב', year: 138 }
+\`\`\`
+
+The first date isn't found at all. In the second one, the letters of מנחם are counted as a year. People who copy dates from invitations and from letters meet these names all the time, and have to correct each of them by hand.
+
+### Expected
+
+The long names return the same results as the short names: \`ז׳ מרחשוון\` is \`{ day: 7, month: 'חשוון', year: null }\`, and \`ט׳ מנחם אב\` is \`{ day: 9, month: 'אב', year: null }\`. Every date that works today has to stay as it is. No new dependencies, please.`;
+
+const TASK_3 = `issue: https://github.com/${TORAH}/issues/3
+kind: bug
+title:
+  en: Dates with the long name of a month come out wrong
+  he: תאריכים עם השם הארוך של החודש יוצאים לא נכון
+summary:
+  en: >-
+    A date in מרחשוון isn't found at all, and in מנחם אב the first word is
+    counted as a year. The long names should be read like חשוון and אב.
+  he: >-
+    תאריך במרחשוון לא מזוהה בכלל, ובמנחם אב המילה הראשונה נספרת כשנה.
+    צריך לקרוא את השמות הארוכים כמו את הקצרים, חשוון ואב.
+expected_quote: >-
+  The long names return the same results as the short names
+size: small
+touches: none
+`;
 
 const TASK_2 = `issue: https://github.com/${TORAH}/issues/2
 kind: feature
@@ -93,6 +133,14 @@ const claim = (author: string, days: number): Comment => comment(author, days, `
 export const SCENARIOS: Record<string, (world: World, root: string) => void> = {
   free: () => {},
   claimed: (world) => { first(world).comments.push(claim('noa-k', 8), claim('yossi-r', 2)); },
+  library: (world) => {
+    const { issues } = world.repos[TORAH]!;
+    issues[4] = issue('Read and write every date', PARENT);
+    // The third task is the one that is left when the person finishes the second.
+    issues[3] = issue('Write a month that has two names', TWO_NAMES);
+    for (const n of [1, 2, 3]) issues[n]!.parent = 4;
+    first(world).comments.push(claim('yossi-r', 2));
+  },
   taken: (world, root) => {
     git(join(root, 'github', `${TORAH}.git`), 'branch', 'adar-geresh', 'dev');
     world.repos[TORAH]!.pulls[3] = {
@@ -189,6 +237,10 @@ function start(scenario: string): void {
       [`${TORAH_FOLDER}/issue-1.yml`]: edit(TORAH_TASK, 'A known calendar library that writes the spelling that fails today.', table).replace('the text that the library\n    writes', 'the text in the table'),
       [`${OTHER_FOLDER}/project.yml`]: OTHER_PROJECT, [`${OTHER_FOLDER}/issue-208.yml`]: OTHER_TASK,
     };
+    if (scenario === 'library') {
+      entries[`${TORAH_FOLDER}/project.yml`] += `parent_issue: ${PARENT_LINK}\n`;
+      entries[`${TORAH_FOLDER}/issue-3.yml`] = TASK_3;
+    }
     for (const [path, content] of Object.entries(entries)) {
       mkdirSync(dirname(join(folder, path)), { recursive: true });
       writeFileSync(join(folder, path), content);
@@ -197,7 +249,7 @@ function start(scenario: string): void {
     const torah = scenario === 'hidden' ? { state: 'paused' as const, reason: "The project doesn't take PRs from everyone any more.", checked: daysAgo(1) } : free;
     writeStatus(folder, {
       checked: daysAgo(1), projects: { [TORAH]: { id: 1001, language: 'JavaScript' }, [OTHER]: { id: 1002, language: 'TypeScript' } },
-      tasks: { [`${TORAH}#1`]: torah, [`${TORAH}#2`]: torah, [`${OTHER}#208`]: free },
+      tasks: { [`${TORAH}#1`]: torah, [`${TORAH}#2`]: torah, [`${OTHER}#208`]: free, ...(scenario === 'library' ? { [`${TORAH}#3`]: torah } : {}) },
     });
     build(folder);
   });
@@ -205,7 +257,7 @@ function start(scenario: string): void {
   SCENARIOS[scenario]?.(world, root);
   new MadeUpGitHub(root, world).save();
 
-  const link = `https://github.com/${TORAH}/issues/1`;
+  const link = scenario === 'library' ? PARENT_LINK : `https://github.com/${TORAH}/issues/1`;
   console.log(`A made-up GitHub is ready in ${root}
 
 1. Open Claude Code in the empty folder:

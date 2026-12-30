@@ -5,8 +5,9 @@ import { dirname, join } from 'node:path';
 import { checkPr, withPr } from '../../src/cli/check.js';
 import { readChanges } from '../../src/entries/changes.js';
 import { readEntries } from '../../src/entries/repository.js';
+import { type GitHub, GitHubUnavailable } from '../../src/github/client.js';
 import { readDoNotList } from '../../src/lists.js';
-import { TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK } from '../helpers/entries.js';
+import { TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK, UNDER_PARENT } from '../helpers/entries.js';
 import { NOW } from '../helpers/facts.js';
 
 let root: string;
@@ -52,6 +53,22 @@ it('a PR that only deletes entries needs only A1', async () => {
 it('deleting a project under its tasks is caught', async () => {
   pr(both, () => rmSync(join(root, TORAH_FOLDER, 'project.yml')));
   expect(await run()).toEqual(['A6 There is no project.yml for example-owner/hebrew-dates. Add it in the same PR. CONTRIBUTING.md shows how.']);
+});
+
+it('a PR with a whole library, under one parent issue', async () => {
+  const silent = async () => { throw new GitHubUnavailable('a question'); };
+  const library = (parent: string) => () => {
+    write(`${TORAH_FOLDER}/project.yml`, TORAH_PROJECT + parent);
+    for (let n = 1; n <= 6; n++) write(`${TORAH_FOLDER}/issue-${n}.yml`, TORAH_TASK.replace('issues/1\n', `issues/${n}\n`));
+  };
+  const checks = async () => (await checkPr(root, () => ({ graphql: silent, get: silent, raw: silent, send: silent }) as GitHub, [], NOW))?.map((f) => f.check);
+  pr(() => {}, library(UNDER_PARENT));
+  expect(await checks()).toEqual(['GitHub']);
+  library('')();
+  expect(await checks()).toEqual(expect.arrayContaining(['A8']));
+  // Nobody knows whether there is a parent issue in a file that can't be read.
+  write(`${TORAH_FOLDER}/project.yml`, 'repo: "x');
+  expect(await checks()).not.toContain('A8');
 });
 
 it('the list of projects that asked not to be listed is readable', () => {

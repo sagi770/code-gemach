@@ -34,6 +34,14 @@ it('A8: up to 5 new tasks in one PR', () => {
   expect(checkChanges(added(...six.slice(1)))).toEqual([]);
 });
 
+it('A8: tasks under a parent issue are of one kind, so they do not count', () => {
+  const lessons = Array.from({ length: 30 }, (_, i) => `${TORAH_FOLDER}/issue-${i + 1}.yml`);
+  const others = [1, 2, 3, 4, 5, 6].map((n) => `projects/o${n}/r/issue-${n}.yml`);
+  expect(checkChanges(added(...lessons, ...others.slice(1)), [], [TORAH_FOLDER])).toEqual([]);
+  expect(checkChanges(added(...lessons, ...others), [], [TORAH_FOLDER]).map((f) => f.check)).toEqual(['A8']);
+  expect(checkChanges(added(...lessons), [], ['projects/o1/r']).map((f) => f.check)).toEqual(['A8']);
+});
+
 it('A5: the issue is already on the list under another spelling', () => {
   const known = ['projects/Example-Owner/hebrew-dates/issue-1.yml'];
   expect(checkChanges(added(`${TORAH_FOLDER}/issue-1.yml`), known).map((f) => `${f.check} ${f.message}`)).toEqual([

@@ -21,6 +21,13 @@ export interface GitHub {
   send<T>(method: 'POST' | 'PATCH', path: string, body: unknown, what: string): Promise<T>;
 }
 
+/** Asks about a long list a few at a time, so that GitHub never gets many questions at once. */
+export async function aFewAtATime<T, R>(items: T[], ask: (item: T) => Promise<R>): Promise<R[]> {
+  const answers: R[] = [];
+  for (let i = 0; i < items.length; i += LIMITS.askedAtOnce) answers.push(...(await Promise.all(items.slice(i, i + LIMITS.askedAtOnce).map(ask))));
+  return answers;
+}
+
 export interface GitHubOptions {
   token: string;
   fetch?: (url: string, init: RequestInit) => Promise<Response>;

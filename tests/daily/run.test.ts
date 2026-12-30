@@ -6,7 +6,7 @@ import { readEntries } from '../../src/entries/repository.js';
 import { GitHubUnavailable } from '../../src/github/client.js';
 import type { IssueFacts, RepoFacts } from '../../src/github/facts.js';
 import type { FinishedTask, Status } from '../../src/state.js';
-import { edit, OTHER_FOLDER, OTHER_PROJECT, TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK } from '../helpers/entries.js';
+import { edit, OTHER_FOLDER, OTHER_PROJECT, PARENT, TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK, UNDER_PARENT } from '../helpers/entries.js';
 import { claim, daysAgo, NOW, pullRequest, taskFacts } from '../helpers/facts.js';
 
 const REPO = 'example-owner/hebrew-dates';
@@ -25,6 +25,8 @@ interface World {
   agreedBy?: string;
   silent?: (question: string) => boolean;
   max?: number;
+  /** The tasks of the project are the sub-issues of PARENT. */
+  under?: boolean;
   previous?: Partial<Status>;
   history?: FinishedTask[];
   /** Files of a second project. */
@@ -35,7 +37,7 @@ async function run(world: World) {
   const issues = world.issues ?? { 1: {} };
   rmSync(join(root, 'projects'), { recursive: true, force: true });
   mkdirSync(join(root, TORAH_FOLDER), { recursive: true });
-  writeFileSync(join(root, TORAH_FOLDER, 'project.yml'), world.max === undefined ? TORAH_PROJECT : `${TORAH_PROJECT}max_active: ${world.max}\n`);
+  writeFileSync(join(root, TORAH_FOLDER, 'project.yml'), [TORAH_PROJECT, world.max === undefined ? '' : `max_active: ${world.max}\n`, world.under ? UNDER_PARENT : ''].join(''));
   for (const n of Object.keys(issues)) writeFileSync(join(root, TORAH_FOLDER, `issue-${n}.yml`), n === '1' ? TORAH_TASK : edit(TORAH_TASK, 'issues/1\n', `issues/${n}\n`));
   for (const [name, text] of Object.entries(world.broken ?? {})) {
     mkdirSync(join(root, OTHER_FOLDER), { recursive: true });
@@ -127,6 +129,33 @@ describe('a project with a problem', () => {
     const solved = await run({ previous: second.status });
     expect(states(solved.status)).toEqual({ 1: 'available' });
     expect((await run({ repo: { isArchived: true }, previous: solved.status })).messages).toHaveLength(1);
+  });
+});
+
+describe('a project whose tasks are under one issue', () => {
+  const parent = { url: PARENT, isOpen: true };
+
+  it('one that is not there is hidden alone', async () => {
+    const result = await run({ under: true, issues: { 1: { parent }, 2: {} } });
+    expect(states(result.status)).toEqual({ 1: 'available', 2: 'paused' });
+    const text = `This issue isn't a sub-issue of ${PARENT}, where the project keeps its tasks. Add it there.`;
+    expect(result.messages.map((m) => m.text)).toEqual([`${text} The task is hidden until this is solved.`]);
+    expect(result.status.tasks[`${REPO}#2`]?.reason).toBe(text);
+  });
+
+  it('when that issue is closed, all of them are hidden, and Sagi is told once', async () => {
+    const closed = { under: true, issues: { 1: { parent: { ...parent, isOpen: false } }, 2: { parent: { ...parent, isOpen: false } } } };
+    const first = await run(closed);
+    expect(states(first.status)).toEqual({ 1: 'paused', 2: 'paused' });
+    expect(first.messages).toEqual([{ repo: REPO, text: `${PARENT}, the issue above all its tasks, is closed. All its tasks are hidden until this is solved.` }]);
+    expect(first.status.tasks[`${REPO}#1`]?.reason).toBe("The issue above all the project's tasks is closed.");
+    expect((await run({ ...closed, previous: first.status })).messages).toEqual([]);
+    expect(states((await run({ under: true, issues: { 1: { parent }, 2: { parent } }, previous: first.status })).status)).toEqual({ 1: 'available', 2: 'available' });
+  });
+
+  it('the last task of the list, closed together with the issue above it, is just finished', async () => {
+    const result = await run({ under: true, issues: { 1: { isOpen: false, closedAt: '2026-12-26T10:00:00Z', parent: { ...parent, isOpen: false } } } });
+    expect(result).toMatchObject({ remove: [`${TORAH_FOLDER}/issue-1.yml`], messages: [] });
   });
 });
 

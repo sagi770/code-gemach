@@ -43,6 +43,7 @@ New decisions go at the end of the part they belong to, with their source.
 | Question | Decision | Why |
 |---|---|---|
 | Does the limit of one task from each of Sagi's own projects stay? | Not for Torah and Jewish projects. It stays for his other projects. | The limit is there so that nobody thinks that the list promotes his own projects. That matters for tasks that have nothing to do with Judaism. |
+| How does a whole library of lessons get on the list? | As one item. Every lesson has an issue, a claim and a PR of its own, and all of them are sub-issues of one issue. The README leads there, the tool takes the next free lesson, and at the end it asks whether the person wants to do another. | With one issue for the whole library, the first claim would take all of it, and after the first merge the daily check would hide the rest. With an item for each lesson, the 26 lessons of `gemara-taanit` would fill 267 lines of the README. Both were tried on our own code on 30 December 2026. |
 
 ## Other ways that were considered
 
@@ -53,6 +54,7 @@ New decisions go at the end of the part they belong to, with their source.
 ## The list and its rules
 
 - **At most 2 tasks of a project are in work or in review at once,** unless it asks for another number. Most of these projects are run by one person, and their time is what is scarce. After 30 days without a word from a contributor, their task stops counting. A PR that no maintainer has answered keeps counting.
+- **Up to 5 tasks of a project are on the list, or up to 100 under one issue** (`parent_issue`). The 5 keep one project from filling the README, and make sure that each task gets a real look before it is approved. Tasks of one kind share one item, and whoever looked at a few of them has seen the rest. What protects the maintainer is the limit on how many are in work, and that one stays. 100 is GitHub's own limit for sub-issues.
 - **Contributors don't have to be programmers,** and maintainers are told so before they agree. A project can ask for people who read the code.
 - **Nobody has to report that a task is taken or done.** The daily check finds out by itself.
 - **"Described in detail" means 600 characters of real text and a sentence that says what the right result is.** Length alone let through a bot's list of dependencies and a status page. On 1,887 open issues, 1,182 had 600 characters as written, and 72 of those failed once only real text was counted.
@@ -68,7 +70,9 @@ New decisions go at the end of the part they belong to, with their source.
 - `license_note` has an English and a Hebrew text, because it is shown in both READMEs.
 - `claim_command` without `claim: command` is an error, because it would be ignored without a word.
 - Entry files that are links, that are bigger than 20 KB, or that lie in an unexpected place get a message of their own.
-- A PR that adds more than 5 tasks gets a message of its own, apart from the one about 5 tasks for each project.
+- A PR that adds more than 5 tasks gets a message of its own, apart from the one about 5 tasks for each project. Tasks of a project with `parent_issue` don't count there.
+- **With `parent_issue`, every task has to be a sub-issue of it.** The skill finds the next task by asking about the sub-issues, so it would never offer one that is somewhere else. If the issue above them is closed, all the tasks are hidden, and Sagi is told once.
+- **GitHub is asked about 5 tasks of a project at a time,** because a library can have dozens.
 - **Labels such as `status: blocked` or `status/blocked`** count like `blocked`.
 - **MIT in a second file** beside another license (such as `LICENSE-MIT`) is accepted, with a warning for Sagi. GitHub shows only one of the two.
 - **A permanent link to a file** (with a commit in it) is accepted as consent. The sentence is looked for in the file as it is today.
@@ -92,6 +96,9 @@ New decisions go at the end of the part they belong to, with their source.
 ## The skill for contributors
 
 - **It changes a workflow of the project only if the issue asks for that.** The design said never, but one of its own examples is a task to add an automatic check. Sagi's skill noticed it when it was tried on that entry.
+- **Under one issue it takes the free task with the lowest number.** It asks about all of them in one question, and a small filter (`tasks.jq`) leaves one line for each. The full answer about every lesson of a library would fill the memory of the session before the work begins.
+- **What a task needs comes before the claim.** The transcript of a lesson can be behind a request that somebody has to approve, and a claim lasts 5 days. So the person asks for it first, and the claim is posted when it is here.
+- **Another task under the same issue starts from the beginning,** with its own folder, claim, check and PR. Otherwise one lesson could leak into the summary of another, and nobody would check the second one as they checked the first.
 - **It refuses issues that aren't on the list.** Otherwise "these projects agreed" stops being true.
 - **It looks at the project's yes again,** at the place where it was given, before it posts anything. The list can be two days old, and in a rehearsal the skill without this step went on in a project that had just taken its yes back.
 - **It stops when the list has hidden the task,** also if GitHub looks fine. In a rehearsal without this rule the tool saw that the task was hidden, found no reason for it, and went on.

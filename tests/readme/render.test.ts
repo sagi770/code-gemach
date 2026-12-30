@@ -2,7 +2,7 @@ import { parseProject, parseTask } from '../../src/entries/parse.js';
 import type { LoadedProject, LoadedTask } from '../../src/entries/types.js';
 import { type ListData, type Parts, renderParts } from '../../src/readme/render.js';
 import type { FinishedTask, TaskStatus } from '../../src/state.js';
-import { edit, LESSON, OTHER_FOLDER, OTHER_PROJECT, OTHER_TASK, TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK } from '../helpers/entries.js';
+import { edit, LESSON, OTHER_FOLDER, OTHER_PROJECT, OTHER_TASK, PARENT, TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK, UNDER_PARENT } from '../helpers/entries.js';
 
 const project = (text: string, folder: string): LoadedProject => {
   const { loaded, findings } = parseProject(text, `${folder}/project.yml`);
@@ -169,6 +169,48 @@ describe('what is shown', () => {
     const list = data({ projects: [project(TORAH_PROJECT, TORAH_FOLDER)], tasks: [task(edit(TORAH_TASK, /touches: calendar\n[\s\S]*$/, LESSON), TORAH_FOLDER)] });
     expect(renderParts(list, 'en').torah).toContain('\nSmall task · for anyone · the summary of a lesson\n');
     expect(hebrew(list).torah).toContain('\nמשימה קטנה · מתאימה לכולם · סיכום של שיעור\n');
+  });
+});
+
+describe('a project whose tasks are under one issue is one item', () => {
+  const library = (states: TaskStatus['state'][]) => {
+    const list = data({
+      projects: [project(TORAH_PROJECT + UNDER_PARENT, TORAH_FOLDER)],
+      tasks: states.map((_, i) => task(TORAH_TASK.replace('issues/1\n', `issues/${i + 1}\n`), TORAH_FOLDER)),
+    });
+    list.status.tasks = Object.fromEntries(states.map((state, i) => [`example-owner/hebrew-dates#${i + 1}`, { ...free, state, link: `https://github.com/example-owner/hebrew-dates/pull/9${i + 1}` }]));
+    return list;
+  };
+  /** The block of issue 1, with another line before the sentence, and a sentence that leads to the issue above. */
+  const block = (whole: string, line: string) => edit(edit(whole, '\n\n```markdown', `\n\n${line}\n\n\`\`\`markdown`), /issues\/1\n```$/, 'issues/50\n```');
+
+  it('its first free task, how many more there are, and one sentence for all of them', () => {
+    const list = library(['available', 'available', 'available']);
+    expect(renderParts(list, 'en').torah).toBe(block(TORAH_EN, `There are 2 more tasks like this one ([all of them](${PARENT})). Your tool takes the next free one, and at the end it asks whether you want to do another.`));
+    expect(hebrew(list).torah).toBe(block(TORAH_HE, `יש עוד 2 משימות כאלה ([כל המשימות](${PARENT})). הכלי לוקח את הבאה שפנויה, ובסוף הוא שואל אם לעשות עוד אחת.`));
+  });
+
+  it('with one more, and with none', () => {
+    expect(renderParts(library(['available', 'available']), 'en').torah).toContain(`There is 1 more task like this one ([all of them](${PARENT})). Your tool takes`);
+    expect(hebrew(library(['available', 'available'])).torah).toContain(`יש עוד משימה אחת כזאת ([כל המשימות](${PARENT})). הכלי לוקח`);
+    expect(renderParts(library(['available']), 'en').torah).toBe(block(TORAH_EN, `This is the only one that is free now ([all of them](${PARENT})).`));
+    expect(hebrew(library(['available'])).torah).toBe(block(TORAH_HE, `זו המשימה היחידה שפנויה עכשיו ([כל המשימות](${PARENT})).`));
+  });
+
+  it('the ones in work still get a line each, and are not counted', () => {
+    const { torah } = renderParts(library(['in review', 'available', 'paused', 'available']), 'en');
+    expect(torah).toContain('([issue 2]');
+    expect(torah).toContain('There is 1 more task like this one');
+    expect(torah).toMatch(/### Being worked on\n\n- hebrew-dates: .* \(\[there is an open PR\]\(https:\/\/github\.com\/example-owner\/hebrew-dates\/pull\/91\)\)$/);
+  });
+
+  it('the item disappears when none is free', () => {
+    expect(renderParts(library(['waiting', 'claimed']), 'en').torah).toMatch(/^No task is free right now\./);
+  });
+
+  it('does not grow with the number of tasks', () => {
+    const lines = (n: number) => renderParts(library(Array.from({ length: n }, () => 'available' as const)), 'he').torah.split('\n').length;
+    expect(lines(26)).toBe(lines(2));
   });
 });
 

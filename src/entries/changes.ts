@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { LIMITS, PROJECTS } from '../constants.js';
 import { error, type Finding } from '../findings.js';
+import { folderOf } from './repository.js';
 
 export interface Change { status: 'A' | 'M' | 'D'; path: string }
 
@@ -41,8 +42,11 @@ export function sortChanges(changes: Change[]): SortedChanges {
   };
 }
 
-/** A1, A5 and the part of A8 that depends on the PR and not on the files. `known` are the paths that are already on `main`. */
-export function checkChanges(changes: Change[], known: string[] = []): Finding[] {
+/**
+ * A1, A5 and the part of A8 that depends on the PR and not on the files. `known` are the paths that are already on `main`.
+ * `libraries` are the folders of projects with `parent_issue`: their tasks are all of one kind, so whoever looked at a few of them has seen the rest.
+ */
+export function checkChanges(changes: Change[], known: string[] = [], libraries: string[] = []): Finding[] {
   const { isEntryPr, others, newTasks } = sortChanges(changes);
   const findings: Finding[] = [];
   if (isEntryPr && others.length > 0) {
@@ -62,8 +66,9 @@ export function checkChanges(changes: Change[], known: string[] = []): Finding[]
       findings.push(error('A5', `${match[1]}#${match[2]} is already on the list.`, { file: path }));
     }
   }
-  if (newTasks.length > LIMITS.tasksPerPr) {
-    findings.push(error('A8', `This PR adds ${newTasks.length} tasks. The limit is ${LIMITS.tasksPerPr} in one PR, so that each of them gets a real look.`));
+  const counted = newTasks.filter((path) => !libraries.includes(folderOf(path)));
+  if (counted.length > LIMITS.tasksPerPr) {
+    findings.push(error('A8', `This PR adds ${counted.length} tasks. The limit is ${LIMITS.tasksPerPr} in one PR, so that each of them gets a real look.`));
   }
   return findings;
 }

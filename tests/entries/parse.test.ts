@@ -1,6 +1,6 @@
 import { parseProject, parseTask } from '../../src/entries/parse.js';
 import {
-  LESSON, OTHER_FOLDER, OTHER_PROJECT, OTHER_TASK, TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK, edit,
+  LESSON, OTHER_FOLDER, OTHER_PROJECT, OTHER_TASK, PARENT, TORAH_FOLDER, TORAH_PROJECT, TORAH_TASK, UNDER_PARENT, edit,
 } from '../helpers/entries.js';
 
 const P = `${TORAH_FOLDER}/project.yml`;
@@ -74,6 +74,16 @@ describe('A3 fields', () => {
     expect(messages(project(`${TORAH_PROJECT}favourite_colour: blue\n`))).toEqual([
       `A3 ${P}: we don't know the field favourite_colour.`,
     ]);
+  });
+
+  it('parent_issue is an issue of the project itself', () => {
+    const under = (link: string) => project(`${TORAH_PROJECT}parent_issue: ${link}\n`);
+    expect(project(TORAH_PROJECT + UNDER_PARENT).loaded?.entry.parent_issue).toBe(PARENT);
+    expect(under(`${PARENT}/`).loaded?.entry.parent_issue).toBe(PARENT);
+    expect(project(TORAH_PROJECT).loaded?.entry).not.toHaveProperty('parent_issue');
+    expect(messages(under('50'))).toEqual([`A3 ${P}: parent_issue should be the full link, for example https://github.com/owner/name/issues/231.`]);
+    expect(messages(under('https://github.com/example-owner/another/issues/50'))).toEqual([`A3 ${P}: parent_issue should be an issue of example-owner/hebrew-dates itself.`]);
+    expect(under('50').loaded).toBeNull();
   });
 
   it('only allowed values', () => {

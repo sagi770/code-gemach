@@ -37,6 +37,7 @@ export const PROJECT_FIELDS: Fields = {
   claim_command: { kind: 'text', max: 100 },
   for: { kind: 'choice', values: ['anyone', 'developers'] },
   max_active: { kind: 'number', min: 0, max: LIMITS.maxActiveMost },
+  parent_issue: { kind: 'text' },
   ai: {
     kind: 'group',
     fields: {

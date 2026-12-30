@@ -1,6 +1,6 @@
 # When to stop, and what to say
 
-Say it in the person's language, in your own natural wording, with everything that is in the sentence here. {Another task} means: up to three tasks that are `available` in `state/status.json` and fit this person, each with its title, its size and the link to the issue.
+Say it in the person's language, in your own natural wording, with everything that is in the sentence here. {Another task} means: up to three tasks that are `available` in `state/status.json` and fit this person, each with its title, its size and the link to the issue. If the project has `parent_issue` and isn't at its limit, offer the next free task under it before any other ([next-task.md](next-task.md)). When the reason for the stop holds for the whole project, or for all its tasks, leave this project out.
 
 After a stop that comes after a claim, release the claim ([claim.md](claim.md)) and say that you did, unless the person is waiting for an answer from the project.
 
@@ -21,6 +21,7 @@ After a stop that comes after a claim, release the claim ([claim.md](claim.md)) 
 | A PR was already merged | A PR for this was already merged: {link}. If the issue is still open, only the maintainers know what is missing. {Another task}. |
 | Someone claimed it, or is assigned | {login} is working on this until {date}. If nothing comes of it, it goes back on the list. {Another task}. |
 | The project is at its limit | {project} already has {n} of our tasks in work or waiting for review, and we don't send more than that at once. {Another task}. |
+| No task is free under the issue that the person sent | {project} has no free task right now. That can change any day, and then the same sentence works. {Another task}. |
 | The project takes a break (`max_active: 0`) | {project} asked for a break from new work. {Another task}. |
 | The project can't take a PR now | {project} {is archived / doesn't take PRs from everyone right now}, so our work couldn't get there. {Another task}. |
 | The project's rules now say no to AI, or its yes isn't there any more | {project} {no longer accepts AI-written code / once agreed to get AI-written code, and that agreement is gone}: {link}. I'm stopping. Shall I report it to the list? I'll show you the text first. {Another task}. |

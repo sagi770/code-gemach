@@ -26,7 +26,7 @@ Add https://github.com/OWNER/REPO/issues/NUMBER to the list in https://github.co
 - Someone from outside the project can do it, without keys, paid accounts, or decisions that belong to the owner.
 - If it is a feature that someone outside the project asked for, a maintainer said yes to it in the issue.
 
-A project can have up to 5 tasks on the list, and one PR can add up to 5.
+A project can have up to 5 tasks on the list, and one PR can add up to 5. If a project has many tasks of one kind, such as the lessons of a library, its owner can put them all under one issue, as [sub-issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues). Then up to 100 can be listed, and the README shows them as one item (`parent_issue`, below).
 
 **Torah content.** We don't list changes to the text of Torah sources, including vowels, punctuation, translations and digitized books, and we don't list anything that decides or rewords halacha. This holds also for what looks like a plain typo. Two kinds of tasks are welcome:
 
@@ -88,6 +88,7 @@ The rest is only for projects with rules of their own:
 | `claim_command` | With `claim: command`: that comment, exactly, such as `/assign`. |
 | `for` | `developers`, when the project wants only people who read and understand the code. Otherwise `anyone`. |
 | `max_active` | How many of its tasks may be in work or in review at once. 2 without this field, and 5 at most. With 0 the project takes a break. |
+| `parent_issue` | Only for many tasks of one kind: the full link to the issue that they are all sub-issues of. The README shows one of them and leads to this issue. A contributor's tool takes the next one that is free, and offers another at the end. |
 | `ai.disclosure` | Where AI is mentioned: `pr` (what happens without this field), `pr-and-commits` or `nowhere`. |
 | `ai.commit_trailer` | With `pr-and-commits`: the line that the project wants, such as `"Assisted-by: {tool} ({model})"`. |
 | `ai.pr_text_by` | `contributor`, when the project wants PR texts in the person's own words. Otherwise `either`. |

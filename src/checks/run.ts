@@ -3,11 +3,12 @@ import { sortChanges } from '../entries/changes.js';
 import { type Entries, folderOf } from '../entries/repository.js';
 import type { LoadedProject, LoadedTask } from '../entries/types.js';
 import { error, type Finding, inOrder } from '../findings.js';
-import { type GitHub, GitHubUnavailable } from '../github/client.js';
+import { aFewAtATime, type GitHub, GitHubUnavailable } from '../github/client.js';
 import { fetchConsent } from '../github/consent.js';
 import { fetchLicense, fetchTask, type RepoFacts, type TaskFacts } from '../github/facts.js';
 import { checkConsent, checkConsentScope } from './consent.js';
 import { checkIssue } from './issue.js';
+import { checkParentIsOpen, checkUnderParent } from './parent.js';
 import { checkProject, isUnwanted } from './project.js';
 import { projectWarnings, taskWarnings } from './warnings.js';
 
@@ -15,7 +16,7 @@ import { projectWarnings, taskWarnings } from './warnings.js';
 export interface Selection {
   /** Such as projects/owner/name. */
   folders: string[];
-  isSelected(task: LoadedTask): boolean;
+  isSelected(entry: { path: string }): boolean;
   isNew(task: LoadedTask): boolean;
 }
 
@@ -53,13 +54,21 @@ export async function runChecks(gh: GitHub, entries: Entries, selection: Selecti
       findings.push(...checkProject(project, null, undefined, doNotList, now));
       return;
     }
-    const answers = await Promise.all(tasks.map(async (task) => ({ task, facts: await ask(fetchTask(gh, task.entry.repo, task.entry.number)) })));
+    const answers = await aFewAtATime(tasks, async (task) => ({ task, facts: await ask(fetchTask(gh, task.entry.repo, task.entry.number)) }));
     for (const { task, facts } of answers) if (facts?.repo) findings.push(...aboutTask(task, facts, project));
+    if (project?.entry.parent_issue) {
+      // Another issue above the tasks says something new about each of them, also about those that didn't change.
+      const others = selection.isSelected(project) ? entries.tasks.filter((t) => folderOf(t.path) === folder && !tasks.includes(t)) : [];
+      const more = await aFewAtATime(others, async (task) => ({ task, facts: await ask(fetchTask(gh, task.entry.repo, task.entry.number)) }));
+      for (const { task, facts } of more) if (facts?.issue) findings.push(...checkUnderParent(project, facts.issue, { file: task.path, line: task.line('issue') }));
+      findings.push(...checkParentIsOpen(project, [...answers, ...more].map((a) => a.facts?.issue)));
+    }
     if (project) await aboutProject(project, answers.map((a) => a.facts).find((f) => f !== undefined), tasks.length > 0);
   }
 
   function aboutTask(task: LoadedTask, facts: TaskFacts, project: LoadedProject | undefined): Finding[] {
-    const scope = project && facts.issue ? checkConsentScope(project, facts.issue, { file: task.path, line: task.line('issue') }) : [];
+    const at = { file: task.path, line: task.line('issue') };
+    const scope = project && facts.issue ? [...checkConsentScope(project, facts.issue, at), ...checkUnderParent(project, facts.issue, at)] : [];
     return [...checkIssue(task, facts, { now, isNew: selection.isNew(task) }), ...scope, ...taskWarnings(task, facts, now)];
   }
 

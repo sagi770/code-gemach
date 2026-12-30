@@ -39,6 +39,7 @@ export function readEntries(root: string): Entries {
 function readProject(root: string, folder: string, result: Entries): void {
   const files = names(join(root, folder));
   const taskFiles: string[] = [];
+  let project: LoadedProject | null = null;
   for (const name of files) {
     const path = `${folder}/${name}`;
     const stat = lstatSync(join(root, path));
@@ -51,6 +52,7 @@ function readProject(root: string, folder: string, result: Entries): void {
     } else if (name === 'project.yml') {
       const { loaded, findings } = parseProject(readFileSync(join(root, path), 'utf8'), path);
       result.findings.push(...findings);
+      project = loaded;
       if (loaded && inPlace(path, `${PROJECTS}/${loaded.entry.repo}/project.yml`, result)) result.projects.push(loaded);
     } else {
       taskFiles.push(path);
@@ -63,8 +65,12 @@ function readProject(root: string, folder: string, result: Entries): void {
   if (taskFiles[0] && !files.includes('project.yml')) {
     result.findings.push(error('A6', `There is no project.yml for ${repo}. Add it in the same PR. CONTRIBUTING.md shows how.`, { file: taskFiles[0] }));
   }
-  if (taskFiles.length > LIMITS.tasksPerProject) {
-    result.findings.push(error('A8', `This PR would put ${taskFiles.length} tasks of ${repo} on the list. The limit is ${LIMITS.tasksPerProject}, so that its maintainers can keep up.`, { file: `${folder}/project.yml` }));
+  const [most, why] = project?.entry.parent_issue
+    ? [LIMITS.tasksUnderParent, "because GitHub doesn't put more than that under one issue"]
+    : [LIMITS.tasksPerProject, 'so that its maintainers can keep up'];
+  // Without a project.yml that can be read, nobody knows which of the two holds.
+  if (taskFiles.length > most && (project || !files.includes('project.yml'))) {
+    result.findings.push(error('A8', `This PR would put ${taskFiles.length} tasks of ${repo} on the list. The limit is ${most}, ${why}.`, { file: `${folder}/project.yml` }));
   }
 }
 
