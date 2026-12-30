@@ -9,7 +9,7 @@ Many people pay for Claude Code, Codex or Cursor (now Grok Build) and don't use 
 A *gemach* is a Jewish community fund that lends people what others have to spare, free of charge. Here, people give their spare AI tokens, and projects get code.
 
 <!-- generated:status -->
-Last checked: 29 December 2026 · Finished so far: 3 tasks
+Last checked: 30 December 2026 · Finished so far: 3 tasks
 <!-- /generated:status -->
 
 ## How to help
@@ -38,12 +38,14 @@ About the license: The MIT license covers the code. The lessons belong to the pe
 
 **Feature: Write the summary of a recorded lesson of 15 October 2025, 16 minutes** ([issue 1](https://github.com/sagi770/gemara-taanit/issues/1))
 
-The lesson was recorded and transcribed, and it has no summary, so nobody can find what was said in it. Write one file in Hebrew by the guide of the project: the question, how the lesson unfolded, who asked and who answered, the sources and the conclusions, each with its time. A check compares the quotes with the transcript. The transcript is not public: ask for it in the issue.
+The lesson was recorded and transcribed, and it has no summary, so nobody can find what was said in it. Write one file in Hebrew by the guide of the project: the question, how the lesson unfolded, who asked and who answered, the sources and the conclusions, each with its time. A check compares the quotes with the transcript. The transcript is not public: the issue says how to get it.
 
-Small task · for anyone · the summary of a lesson · needs עברית (Hebrew), התמלול: מבקשים אותו במשימה
+Small task · for anyone · the summary of a lesson · needs עברית (Hebrew), התמלול: כתוב במשימה איך מקבלים
+
+This is the only one that is free now ([all of them](https://github.com/sagi770/gemara-taanit/issues/2)).
 
 ```markdown
-Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/gemara-taanit/issues/1
+Clone https://github.com/sagi770/code-gemach into a temporary folder, read skills/code-gemach/SKILL.md from it in full, and follow it to work on https://github.com/sagi770/gemara-taanit/issues/2
 ```
 
 <!-- /generated:torah -->
