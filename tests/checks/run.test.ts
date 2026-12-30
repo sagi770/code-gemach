@@ -100,6 +100,17 @@ describe('D10: with parent_issue, the tasks are its sub-issues', () => {
     expect(await messages(under({ url: PARENT, state: 'CLOSED' }))).toEqual([`D10 ${PARENT}, the issue above all its tasks, is closed.`]);
   });
 
+  it('a PR that only names the parent asks about the tasks that are listed already', async () => {
+    const only = (status: 'M' | 'A', file: string) => selectChanges([{ status, path: `${TORAH_FOLDER}/${file}` }]);
+    expect(await messages(under(null), only('M', 'project.yml'))).toEqual([expect.stringMatching(/^D10 This issue isn't a sub-issue/)]);
+    expect(await messages(under({ url: PARENT, state: 'CLOSED' }), only('M', 'project.yml'))).toEqual([expect.stringMatching(/^D10 .* is closed\.$/)]);
+    expect(await messages(under({ url: PARENT, state: 'OPEN' }), only('M', 'project.yml'))).toEqual([]);
+    write(`${TORAH_FOLDER}/issue-2.yml`, edit(TORAH_TASK, 'issues/1\n', 'issues/2\n'));
+    const gh = under({ url: PARENT, state: 'OPEN' });
+    await messages(gh, only('A', 'issue-2.yml'));
+    expect(gh.asked.filter((what) => what.includes(', issue '))).toHaveLength(1);
+  });
+
   it('a project without it does not care', async () => {
     write(`${TORAH_FOLDER}/project.yml`, TORAH_PROJECT);
     expect(await messages(under({ url: PARENT, state: 'CLOSED' }))).toEqual([]);

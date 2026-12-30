@@ -30,7 +30,9 @@ export async function checkPr(dir: string, gh: () => GitHub, doNotList: string[]
   const { isEntryPr, onlyDeletes } = sortChanges(changes);
   if (!isEntryPr) return null;
   const entries = readEntries(dir);
-  const libraries = entries.projects.filter((p) => p.entry.parent_issue).map((p) => folderOf(p.path));
+  const project = (folder: string) => entries.projects.find((p) => folderOf(p.path) === folder);
+  // A project.yml that is there and can't be read may have a parent issue too.
+  const libraries = sortChanges(changes).folders.filter((f) => (project(f) ? project(f)?.entry.parent_issue : existsSync(join(dir, f, 'project.yml'))));
   const findings = checkChanges(changes, entriesOnMain(dir), libraries);
   const asked = onlyDeletes ? [] : await runChecks(gh(), entries, selectChanges(changes), doNotList, now);
   // Deleting project.yml breaks tasks that stay, also in folders that the PR doesn't add to.

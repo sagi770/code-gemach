@@ -190,11 +190,11 @@ describe('a project whose tasks are under one issue is one item', () => {
     expect(hebrew(list).torah).toBe(block(TORAH_HE, `יש עוד 2 משימות כאלה ([כל המשימות](${PARENT})). הכלי לוקח את הבאה שפנויה, ובסוף הוא שואל אם לעשות עוד אחת.`));
   });
 
-  it('with one more, and with the last one', () => {
+  it('with one more, and with none', () => {
     expect(renderParts(library(['available', 'available']), 'en').torah).toContain(`There is 1 more task like this one ([all of them](${PARENT})). Your tool takes`);
     expect(hebrew(library(['available', 'available'])).torah).toContain(`יש עוד משימה אחת כזאת ([כל המשימות](${PARENT})). הכלי לוקח`);
-    expect(renderParts(library(['available']), 'en').torah).toBe(block(TORAH_EN, `This is the last one that is free now ([all of them](${PARENT})).`));
-    expect(hebrew(library(['available'])).torah).toBe(block(TORAH_HE, `זו המשימה האחרונה שפנויה עכשיו ([כל המשימות](${PARENT})).`));
+    expect(renderParts(library(['available']), 'en').torah).toBe(block(TORAH_EN, `This is the only one that is free now ([all of them](${PARENT})).`));
+    expect(hebrew(library(['available'])).torah).toBe(block(TORAH_HE, `זו המשימה היחידה שפנויה עכשיו ([כל המשימות](${PARENT})).`));
   });
 
   it('the ones in work still get a line each, and are not counted', () => {

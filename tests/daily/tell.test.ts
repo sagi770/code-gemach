@@ -19,6 +19,11 @@ it('one comment with everything, that mentions only Sagi and leaves no trace in 
   expect(text).not.toContain('https://github.com/');
 });
 
+it('a link inside the text leaves no trace either', () => {
+  const [message] = messages;
+  expect(messageText([{ ...message!, text: `This issue isn't a sub-issue of ${LINK}, where the project keeps its tasks.` }])).toContain('of https://redirect.github.com/example-owner/hebrew-dates/issues/1, where');
+});
+
 /** A made-up GitHub that remembers what was written to it. */
 function github(open: { number: number; title: string; pull_request?: object }[]) {
   const written: [string, unknown][] = [];

@@ -68,7 +68,7 @@ If the issue is in Hebrew:
 
 If the yes comes on a later day, the end has moved. Show the text with the new one, and ask again.
 
-After the yes, write the text to `claim.md` in the task's folder, post it, and keep its number and link in `progress.md`:
+After the yes, run `task.graphql` once more, because time has passed. If somebody has the task by now, don't post. Stop, or with `parent_issue` choose the next one ([next-task.md](next-task.md)). Otherwise write the text to `claim.md` in the task's folder, post it, and keep its number and link in `progress.md`:
 
 ```bash
 gh api repos/OWNER/REPO/issues/NUMBER/comments -F body=@claim.md --jq '.id, .html_url'

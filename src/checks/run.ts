@@ -16,7 +16,7 @@ import { projectWarnings, taskWarnings } from './warnings.js';
 export interface Selection {
   /** Such as projects/owner/name. */
   folders: string[];
-  isSelected(task: LoadedTask): boolean;
+  isSelected(entry: { path: string }): boolean;
   isNew(task: LoadedTask): boolean;
 }
 
@@ -56,7 +56,13 @@ export async function runChecks(gh: GitHub, entries: Entries, selection: Selecti
     }
     const answers = await aFewAtATime(tasks, async (task) => ({ task, facts: await ask(fetchTask(gh, task.entry.repo, task.entry.number)) }));
     for (const { task, facts } of answers) if (facts?.repo) findings.push(...aboutTask(task, facts, project));
-    if (project) findings.push(...checkParentIsOpen(project, answers.map((a) => a.facts?.issue)));
+    if (project?.entry.parent_issue) {
+      // Another issue above the tasks says something new about each of them, also about those that didn't change.
+      const others = selection.isSelected(project) ? entries.tasks.filter((t) => folderOf(t.path) === folder && !tasks.includes(t)) : [];
+      const more = await aFewAtATime(others, async (task) => ({ task, facts: await ask(fetchTask(gh, task.entry.repo, task.entry.number)) }));
+      for (const { task, facts } of more) if (facts?.issue) findings.push(...checkUnderParent(project, facts.issue, { file: task.path, line: task.line('issue') }));
+      findings.push(...checkParentIsOpen(project, [...answers, ...more].map((a) => a.facts?.issue)));
+    }
     if (project) await aboutProject(project, answers.map((a) => a.facts).find((f) => f !== undefined), tasks.length > 0);
   }
 

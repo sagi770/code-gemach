@@ -1,6 +1,6 @@
 # When to stop, and what to say
 
-Say it in the person's language, in your own natural wording, with everything that is in the sentence here. {Another task} means: up to three tasks that are `available` in `state/status.json` and fit this person, each with its title, its size and the link to the issue. If the project has `parent_issue` and isn't at its limit, offer the next free task under it before any other ([next-task.md](next-task.md)).
+Say it in the person's language, in your own natural wording, with everything that is in the sentence here. {Another task} means: up to three tasks that are `available` in `state/status.json` and fit this person, each with its title, its size and the link to the issue. If the project has `parent_issue` and isn't at its limit, offer the next free task under it before any other ([next-task.md](next-task.md)). When the reason for the stop holds for the whole project, or for all its tasks, leave this project out.
 
 After a stop that comes after a claim, release the claim ([claim.md](claim.md)) and say that you did, unless the person is waiting for an answer from the project.
 

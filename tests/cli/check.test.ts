@@ -66,6 +66,9 @@ it('a PR with a whole library, under one parent issue', async () => {
   expect(await checks()).toEqual(['GitHub']);
   library('')();
   expect(await checks()).toEqual(expect.arrayContaining(['A8']));
+  // Nobody knows whether there is a parent issue in a file that can't be read.
+  write(`${TORAH_FOLDER}/project.yml`, 'repo: "x');
+  expect(await checks()).not.toContain('A8');
 });
 
 it('the list of projects that asked not to be listed is readable', () => {

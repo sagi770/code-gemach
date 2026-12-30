@@ -50,7 +50,7 @@ export const STRINGS: Record<Language, Strings> = {
     allTasks: 'all of them',
     others: (n, all) =>
       n === 0
-        ? `This is the last one that is free now (${all}).`
+        ? `This is the only one that is free now (${all}).`
         : `There ${n === 1 ? 'is 1 more task' : `are ${n} more tasks`} like this one (${all}). Your tool takes the next free one, and at the end it asks whether you want to do another.`,
     sentence: (issue) => `Clone ${LIST_URL} into a temporary folder, read ${SKILL} from it in full, and follow it to work on ${issue}`,
     nothingFree: {
@@ -79,7 +79,7 @@ export const STRINGS: Record<Language, Strings> = {
     allTasks: 'כל המשימות',
     others: (n, all) =>
       n === 0
-        ? `זו המשימה האחרונה שפנויה עכשיו (${all}).`
+        ? `זו המשימה היחידה שפנויה עכשיו (${all}).`
         : `יש עוד ${n === 1 ? 'משימה אחת כזאת' : `${n} משימות כאלה`} (${all}). הכלי לוקח את הבאה שפנויה, ובסוף הוא שואל אם לעשות עוד אחת.`,
     sentence: (issue) => `לשכפל את ${LIST_URL} לתיקייה זמנית, לקרוא ממנה את ${SKILL} במלואו, ולעבוד לפיו על ${issue}`,
     nothingFree: {
