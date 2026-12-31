@@ -9,7 +9,7 @@ Many people pay for Claude Code, Codex or Cursor (now Grok Build) and don't use 
 A *gemach* is a Jewish community fund that lends people what others have to spare, free of charge. Here, people give their spare AI tokens, and projects get code.
 
 <!-- generated:status -->
-Last checked: 30 December 2026 · Finished so far: 3 tasks
+Last checked: 31 December 2026 · Finished so far: 3 tasks
 <!-- /generated:status -->
 
 ## How to help
